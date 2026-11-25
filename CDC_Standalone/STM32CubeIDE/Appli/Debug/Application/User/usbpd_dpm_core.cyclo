@@ -1,0 +1,6 @@
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_core.c:100:21:USBPD_DPM_InitCore	3
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_core.c:141:21:USBPD_DPM_InitOS	1
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_core.c:239:6:USBPD_DPM_Run	2
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_core.c:273:13:USBPD_DPM_CADTaskWakeUp	1
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_core.c:289:6:USBPD_DPM_CADCallback	3
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_core.c:320:13:USBPD_DPM_ErrorHandler	1

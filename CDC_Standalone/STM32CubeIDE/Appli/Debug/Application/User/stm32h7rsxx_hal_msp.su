@@ -1,0 +1,5 @@
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/stm32h7rsxx_hal_msp.c:63:6:HAL_MspInit	8	static
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/stm32h7rsxx_hal_msp.c:92:6:HAL_TIM_Base_MspInit	24	static
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/stm32h7rsxx_hal_msp.c:118:6:HAL_TIM_Base_MspDeInit	16	static
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/stm32h7rsxx_hal_msp.c:143:6:HAL_UART_MspInit	176	static
+/home/diana/Загрузки/CDC_Standalone/Appli/Src/stm32h7rsxx_hal_msp.c:221:6:HAL_UART_MspDeInit	16	static

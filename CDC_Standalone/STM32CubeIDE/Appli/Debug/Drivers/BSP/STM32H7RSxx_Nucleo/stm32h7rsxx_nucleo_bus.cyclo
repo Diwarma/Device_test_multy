@@ -1,0 +1,16 @@
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:187:9:BSP_I2C3_Init	4
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:238:9:BSP_I2C3_DeInit	3
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:266:26:MX_I2C3_Init	4
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:312:9:BSP_I2C3_WriteReg	3
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:349:9:BSP_I2C3_ReadReg	3
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:386:9:BSP_I2C3_WriteReg16	3
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:423:9:BSP_I2C3_ReadReg16	3
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:459:9:BSP_I2C3_IsReady	2
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:481:9:BSP_GetTick	1
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:569:17:I2C_GetTiming	7
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:607:13:I2C_Compute_PRESC_SCLDEL_SDADEL	11
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:692:17:I2C_Compute_SCLL_SCLH	12
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:772:13:I2C3_MspInit	1
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:814:13:I2C3_MspDeInit	1
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:840:16:I2C3_WriteReg	2
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/BSP/STM32H7RSxx_Nucleo/stm32h7rsxx_nucleo_bus.c:859:16:I2C3_ReadReg	2

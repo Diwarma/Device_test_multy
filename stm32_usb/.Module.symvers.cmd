@@ -1,0 +1,1 @@
+savedcmd_/home/diana/Work/HS_dev/stm32_usb/Module.symvers :=  scripts/mod/modpost -M -m       -o /home/diana/Work/HS_dev/stm32_usb/Module.symvers -n -T /home/diana/Work/HS_dev/stm32_usb/modules.order -i Module.symvers -e 

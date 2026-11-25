@@ -1,0 +1,3 @@
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/src/usbpd_trace.c:94:6:USBPD_TRACE_Init	1
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/src/usbpd_trace.c:124:6:USBPD_TRACE_DeInit	1
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/src/usbpd_trace.c:131:7:USBPD_TRACE_Add	1

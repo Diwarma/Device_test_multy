@@ -1,0 +1,1 @@
+savedcmd_/home/diana/Work/HS_dev/stm32_usb/stm32_usb_driver.mod := printf '%s\n'   stm32_usb_driver.o | awk '!x[$$0]++ { print("/home/diana/Work/HS_dev/stm32_usb/"$$0) }' > /home/diana/Work/HS_dev/stm32_usb/stm32_usb_driver.mod
