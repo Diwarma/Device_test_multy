@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MTU-5>
+    <DESCRIPTION></DESCRIPTION>
+    <TARGET present="YES" bus="VXI" logic="VirtualRT" role="ETL2" slot="10" modes="" mem="EXT" freq="f48MHz" cash="YES" usb_power="NO"/>
+    <ETALON present="YES" bus="VXI" logic="VirtualRT" role="ETL2" slot="10" modes="" mem="EXT" freq="f48MHz" cash="YES" usb_power="NO"/>
+    <ETALON2 present="YES" bus="VXI" logic="VirtualRT" role="ETL2" slot="10" modes="" mem="EXT" freq="f48MHz" cash="YES" usb_power="NO"/>
+    <FILES>
+        <LOG enable="NO" file="logFile.txt"/>
+        <OFDAT enable="NO" file="ofdat.txt"/>
+        <DUMP all="YES" onError="YES"/>
+        <BC enable="NO" file="bc.txt"/>
+        <RT enable="NO" file="rt.txt"/>
+        <MM enable="NO" file="mm.txt"/>
+        <WM enable="NO" file="wm.txt"/>
+    </FILES>
+    <BASE address="0" channel="B" mode="" off_filter="YES" mode_extended="NO" mode_alter_status="NO" time_gap="819" stopTestOnError="YES">
+        <BC on="NO" off="YES"/>
+        <RT diapason="YES" sa1="1" sa2="30"/>
+    </BASE>
+    <ROUND channel="B" timeFrame="1" timeMess="0">
+        <stopOn messStopOnErr="YES" frameStopOnErr="YES" messStopOnSs="YES" frameStopOnSs="YES"/>
+        <MESS number="0" type="RT-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="002f" com2="002f" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,</DATA>
+        </MESS>
+    </ROUND>
+    <TRANSMITE address="0" channel="B" mode="" off_filter="NO" mode_extended="YES" mode_alter_status="YES" time_gap="819" stopTestOnError="NO">
+        <BC on="YES" off="NO"/>
+        <RT diapason="NO" sa1="1" sa2="30"/>
+    </TRANSMITE>
+    <SET_MESSAGES>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0021" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="002f" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="RT-BC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0021" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="RT-BC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="002f" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,</DATA>
+        </MESS>
+        <MESS number="0" type="RT-BC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="RT-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0021" com2="0021" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="RT-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="002f" com2="002f" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,</DATA>
+        </MESS>
+        <MESS number="0" type="RT-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="MC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0001" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0002" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0003" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0004" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0005" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0006" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0007" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0008" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC-TX" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0010" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="MC-TX" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0012" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="MC-TX" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0013" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="MC-RX" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0011" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="MC-RX" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0014" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="MC-RX" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0015" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0001" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="000f" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="RT-RT-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0001" com2="0021" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="RT-RT-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="000f" com2="002f" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,</DATA>
+        </MESS>
+        <MESS number="0" type="RT-RT-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0001" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0003" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0004" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0005" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0006" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0007" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0008" com2="0020" stat1="0000" stat2="0000">
+            <DATA></DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD-RX" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0011" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD-RX" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0014" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="MC-BROAD-RX" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0015" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0000" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+    </SET_MESSAGES>
+    <SET_TRM_MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+        <MESS number="0" type="BC-RT" channel="A" loopback="cccc" gapTime="0" option="52428" com1="0020" com2="0020" stat1="0000" stat2="0000">
+            <DATA>0001,0002,0003,0004,0005,0006,0007,0008,0009,000a,000b,000c,000d,000e,000f,0010,0011,0012,0013,0014,0015,0016,0017,0018,0019,001a,001b,001c,001d,001e,001f,0020,</DATA>
+        </MESS>
+    </SET_TRM_MESS>
+</MTU-5>

@@ -1,709 +1,459 @@
-/*
- * stm32_usb_driver.c - High-Speed USB драйвер для STM32
- * 
- * Использует асинхронные URB (несколько в полёте) для максимальной скорости.
- * Основано на usb-skeleton.c, драйверах lan78xx и usbnet.
- */
-
+// SPDX-License-Identifier: GPL-2.0
+/* STM32 USB Bulk driver: asynchronous RX/TX, coherent DMA buffers. */
 #include <linux/module.h>
-#include <linux/kernel.h>
 #include <linux/usb.h>
 #include <linux/fs.h>
 #include <linux/cdev.h>
-#include <linux/uaccess.h>
+#include <linux/device.h>
 #include <linux/slab.h>
+#include <linux/uaccess.h>
 #include <linux/kfifo.h>
-#include <linux/wait.h>
+#include <linux/poll.h>
 #include <linux/mutex.h>
 #include <linux/spinlock.h>
+#include <linux/kref.h>
+#include <linux/version.h>
 
-#define VENDOR_ID  0x0483
+#define VENDOR_ID 0x0483
 #define PRODUCT_ID 0x5740
+#define NUM_RX_URBS 16
+#define NUM_TX_URBS 16
+#define RX_URB_BUF_SIZE 16384
+#define TX_URB_BUF_SIZE 16384
+#define RX_FIFO_SIZE (1024 * 1024)
 
-/* ====== КЛЮЧЕВЫЕ ПАРАМЕТРЫ ДЛЯ СКОРОСТИ ====== */
-#define NUM_RX_URBS     16              // Количество RX URB
-#define NUM_TX_URBS     16              // Количество TX URB 
-#define URB_BUF_SIZE    16384           // 16 КБ на один URB
-#define RX_FIFO_SIZE    (1024 * 1024)   // 1 МБ буфер приёма
-#define TX_FIFO_SIZE    (1024 * 1024)   // 1 МБ буфер отправки
-
-/* ====== Структура одного URB ====== */
-struct stm32_urb {
+struct stm32_dev;
+struct stm32_slot {
     struct urb *urb;
-    u8 *buffer;
-    struct stm32_usb_dev *dev;
-    int dir;                // 0 = RX, 1 = TX
+    u8 *buf;
+    dma_addr_t dma;
+    struct stm32_dev *dev;
+    bool busy;
 };
-
-//Структура устройства
-struct stm32_usb_dev {
+struct stm32_dev {
     struct usb_device *udev;
-    struct usb_interface *interface;
-
-    unsigned char bulk_in_addr;
-    unsigned char bulk_out_addr;
-    size_t bulk_in_size;
-    size_t bulk_out_size;
-
-    // RX: устройство -> хост 
+    struct kref ref;
+    spinlock_t lock; /* состояние, отправка URB, производитель RX FIFO */
+    struct mutex read_lock, write_lock;
+    wait_queue_head_t rx_wait, tx_wait;
     struct kfifo rx_fifo;
-    spinlock_t rx_lock;
-    wait_queue_head_t rx_wait;
-
-    // TX: хост -> устройство
-    struct kfifo tx_fifo;
-    spinlock_t tx_lock;
-    wait_queue_head_t tx_wait;
-
-    struct stm32_urb rx_urbs[NUM_RX_URBS];
-    struct stm32_urb tx_urbs[NUM_TX_URBS];
-
-    atomic_t tx_urbs_free;
-    bool device_present;
-
-    struct cdev cdev;
+    struct stm32_slot rx[NUM_RX_URBS], tx[NUM_TX_URBS];
+    unsigned int tx_pending;
+    int error; /* первая ошибка потока; восстановление через переподключение */
+    bool present;
+    u8 in_ep, out_ep;
 };
-
+static DEFINE_MUTEX(reg_lock);
+static struct stm32_dev *active;
 static dev_t dev_num;
+static struct cdev stm32_cdev;
 static struct class *stm32_class;
-static struct stm32_usb_dev *g_dev;
 
-//RX CALLBACK - вызывается при завершении приема URB
-static void stm32_rx_callback(struct urb *urb)
+static void wake_all(struct stm32_dev *d)
 {
-    struct stm32_urb *sur = urb->context;
-    struct stm32_usb_dev *dev = sur->dev;
-    unsigned long flags;
-    int retval;
-
-    if (!dev)
-        return;
-
-    switch (urb->status) {
-    case 0:
-        break;
-    case -ECONNRESET:
-    case -ENOENT:
-    case -ESHUTDOWN:
-        return;     // URB убит - не переотправляем
-    case -EPIPE:
-        usb_clear_halt(urb->dev, urb->pipe);
-        break;
-    default:
-        break;
-    }
-
-    // Копируем полученные данные в FIFO
-    if (urb->actual_length > 0) {
-        spin_lock_irqsave(&dev->rx_lock, flags);
-        kfifo_in(&dev->rx_fifo, sur->buffer, urb->actual_length);
-        spin_unlock_irqrestore(&dev->rx_lock, flags);
-
-        /* Будим читателей */
-        wake_up_interruptible(&dev->rx_wait);
-    }
-
-    // НЕМЕДЛЕННО переотправляем URB - это ключ к скорости! 
-    if (dev->device_present) {
-        usb_fill_bulk_urb(urb, dev->udev,
-                          usb_rcvbulkpipe(dev->udev, dev->bulk_in_addr),
-                          sur->buffer, URB_BUF_SIZE,
-                          stm32_rx_callback, sur);
-        retval = usb_submit_urb(urb, GFP_ATOMIC);
-        if (retval)
-            pr_err("stm32_usb: rx resubmit failed: %d\n", retval);
-    }
+    wake_up_interruptible(&d->rx_wait);
+    wake_up_interruptible(&d->tx_wait);
 }
-
-// FSYNC - ждём, пока все TX URBs завершатся
- static int stm32_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+static void fail_locked(struct stm32_dev *d, int err)
 {
-    struct stm32_usb_dev *dev = file->private_data;
+    if (!d->error)
+        WRITE_ONCE(d->error, err < 0 ? err : -EIO);
+}
+static int state_error(struct stm32_dev *d)
+{
+    if (!READ_ONCE(d->present))
+        return -ENODEV;
+    return READ_ONCE(d->error);
+}
+static void rx_complete(struct urb *urb)
+{
+    struct stm32_slot *s = urb->context;
+    struct stm32_dev *d = s->dev;
+    unsigned long flags;
     int ret;
 
-    if (!dev->device_present)
-        return -ENODEV;
+    spin_lock_irqsave(&d->lock, flags);
+    if (!d->present || d->error)
+        goto out;
+    if (urb->status) {
+        fail_locked(d, urb->status);
+        goto out;
+    }
+    if (urb->actual_length > kfifo_avail(&d->rx_fifo)) {
+        fail_locked(d, -EOVERFLOW);
+        goto out;
+    }
+    if (urb->actual_length)
+        kfifo_in(&d->rx_fifo, s->buf, urb->actual_length);
+    ret = usb_submit_urb(urb, GFP_ATOMIC);
+    if (ret)
+        fail_locked(d, ret);
+out:
+    spin_unlock_irqrestore(&d->lock, flags);
+    wake_all(d);
+}
+static void tx_complete(struct urb *urb)
+{
+    struct stm32_slot *s = urb->context;
+    struct stm32_dev *d = s->dev;
+    unsigned long flags;
 
-    //Ждём, пока все TX URBs освободятся (данные реально ушли)
-    ret = wait_event_interruptible(dev->tx_wait,
-                atomic_read(&dev->tx_urbs_free) == NUM_TX_URBS ||
-                !dev->device_present);
-
-    if (!dev->device_present)
-        return -ENODEV;
-
+    spin_lock_irqsave(&d->lock, flags);
+    if (d->present && (urb->status ||
+        urb->actual_length != urb->transfer_buffer_length))
+        fail_locked(d, urb->status ? urb->status : -EIO);
+    s->busy = false;
+    d->tx_pending--;
+    spin_unlock_irqrestore(&d->lock, flags);
+    wake_all(d);
+}
+static void free_slot(struct stm32_dev *d, struct stm32_slot *s, size_t size)
+{
+    usb_free_urb(s->urb);
+    if (s->buf)
+        usb_free_coherent(d->udev, size, s->buf, s->dma);
+}
+static void destroy_dev(struct kref *ref)
+{
+    struct stm32_dev *d = container_of(ref, struct stm32_dev, ref);
+    int i;
+    for (i = 0; i < NUM_RX_URBS; i++)
+        free_slot(d, &d->rx[i], RX_URB_BUF_SIZE);
+    for (i = 0; i < NUM_TX_URBS; i++)
+        free_slot(d, &d->tx[i], TX_URB_BUF_SIZE);
+    kfifo_free(&d->rx_fifo);
+    usb_put_dev(d->udev);
+    kfree(d);
+}
+static void stop_dev(struct stm32_dev *d)
+{
+    unsigned long flags;
+    int i;
+    spin_lock_irqsave(&d->lock, flags);
+    WRITE_ONCE(d->present, false);
+    spin_unlock_irqrestore(&d->lock, flags);
+    wake_all(d);
+    for (i = 0; i < NUM_RX_URBS; i++)
+        if (d->rx[i].urb)
+            usb_kill_urb(d->rx[i].urb);
+    for (i = 0; i < NUM_TX_URBS; i++)
+        if (d->tx[i].urb)
+            usb_kill_urb(d->tx[i].urb);
+}
+static int alloc_slot(struct stm32_dev *d, struct stm32_slot *s, bool rx)
+{
+    size_t size = rx ? RX_URB_BUF_SIZE : TX_URB_BUF_SIZE;
+    s->dev = d;
+    s->urb = usb_alloc_urb(0, GFP_KERNEL);
+    if (!s->urb)
+        return -ENOMEM;
+    s->buf = usb_alloc_coherent(d->udev, size, GFP_KERNEL, &s->dma);
+    if (!s->buf)
+        return -ENOMEM;
+    usb_fill_bulk_urb(s->urb, d->udev,
+        rx ? usb_rcvbulkpipe(d->udev, d->in_ep) :
+             usb_sndbulkpipe(d->udev, d->out_ep),
+        s->buf, size, rx ? rx_complete : tx_complete, s);
+    s->urb->transfer_dma = s->dma;
+    s->urb->transfer_flags |= URB_NO_TRANSFER_DMA_MAP;
+    return 0;
+}
+static int stm32_open(struct inode *inode, struct file *file)
+{
+    int ret = -ENODEV;
+    mutex_lock(&reg_lock);
+    if (active && READ_ONCE(active->present)) {
+        kref_get(&active->ref);
+        file->private_data = active;
+        nonseekable_open(inode, file);
+        ret = 0;
+    }
+    mutex_unlock(&reg_lock);
     return ret;
 }
-
-//TX CALLBACK - вызывается при завершении отправки URB
-static void stm32_tx_callback(struct urb *urb)
-{
-    struct stm32_urb *sur = urb->context;
-    struct stm32_usb_dev *dev = sur->dev;
-    unsigned long flags;
-    unsigned int len;
-    int retval;
-
-    if (!dev)
-        return;
-
-    switch (urb->status) {
-    case 0:
-    case -ECONNRESET:
-    case -ENOENT:
-    case -ESHUTDOWN:
-        break;
-    case -EPIPE:
-        usb_clear_halt(urb->dev, urb->pipe);
-        break;
-    default:
-        break;
-    }
-
-    //Пробуем сразу отправить следующий блок из FIFO
-    if (dev->device_present) {
-        spin_lock_irqsave(&dev->tx_lock, flags);
-        if (!kfifo_is_empty(&dev->tx_fifo)) {
-            len = kfifo_len(&dev->tx_fifo);
-            if (len > URB_BUF_SIZE)
-                len = URB_BUF_SIZE;
-            kfifo_out(&dev->tx_fifo, sur->buffer, len);
-            spin_unlock_irqrestore(&dev->tx_lock, flags);
-
-            usb_fill_bulk_urb(urb, dev->udev,
-                              usb_sndbulkpipe(dev->udev, dev->bulk_out_addr),
-                              sur->buffer, len,
-                              stm32_tx_callback, sur);
-            retval = usb_submit_urb(urb, GFP_ATOMIC);
-            if (retval) {
-                pr_err("stm32_usb: tx resubmit failed: %d\n", retval);
-                atomic_inc(&dev->tx_urbs_free);
-                wake_up_interruptible(&dev->tx_wait);
-            }
-            return;
-        }
-        spin_unlock_irqrestore(&dev->tx_lock, flags);
-    }
-
-    // URB свободен
-    atomic_inc(&dev->tx_urbs_free);
-    wake_up_interruptible(&dev->tx_wait);
-}
-
-//FILE OPERATIONS
- static int stm32_open(struct inode *inode, struct file *file)
-{
-    struct stm32_usb_dev *dev;
-
-    dev = container_of(inode->i_cdev, struct stm32_usb_dev, cdev);
-    file->private_data = dev;
-
-    if (!dev->device_present) {
-        pr_err("stm32_usb: Device not connected\n");
-        return -ENODEV;
-    }
-
-    pr_info("stm32_usb: Open\n");
-    return 0;
-}
-
 static int stm32_release(struct inode *inode, struct file *file)
 {
-    pr_info("stm32_usb: Release\n");
+    struct stm32_dev *d = file->private_data;
+    kref_put(&d->ref, destroy_dev);
     return 0;
 }
-
 static ssize_t stm32_read(struct file *file, char __user *buf,
-                          size_t count, loff_t *ppos)
+                          size_t count, loff_t *pos)
 {
-    struct stm32_usb_dev *dev = file->private_data;
+    struct stm32_dev *d = file->private_data;
     unsigned int copied = 0;
     int ret;
-
-    if (!dev->device_present)
-        return -ENODEV;
-
-    if (kfifo_is_empty(&dev->rx_fifo)) {
-        if (file->f_flags & O_NONBLOCK)
-            return -EAGAIN;
-
-        ret = wait_event_interruptible(dev->rx_wait,
-                    !kfifo_is_empty(&dev->rx_fifo) || !dev->device_present);
-        if (ret)
-            return ret;
-
-        if (!dev->device_present)
-            return -ENODEV;
-    }
-
-    ret = kfifo_to_user(&dev->rx_fifo, buf, count, &copied);
-    if (ret)
-        return -EFAULT;
-
-    return copied;
-}
-
-static ssize_t stm32_write(struct file *file, const char __user *buf,
-                           size_t count, loff_t *ppos)
-{
-    struct stm32_usb_dev *dev = file->private_data;
-    unsigned int copied = 0;
-    int i, ret;
-
-    if (!dev->device_present)
-        return -ENODEV;
-
-    // Копируем данные в TX FIFO
-    ret = kfifo_from_user(&dev->tx_fifo, buf, count, &copied);
-    if (ret)
-        return -EFAULT;
-
-    if (copied == 0) {
-        if (file->f_flags & O_NONBLOCK)
-            return -EAGAIN;
+    if (!count)
         return 0;
-    }
-
-    // Отправляем через все свободные URB
-    for (i = 0; i < NUM_TX_URBS; i++) {
-        struct stm32_urb *sur = &dev->tx_urbs[i];
-        unsigned long flags;
-        unsigned int len;
-
-        if (atomic_read(&dev->tx_urbs_free) <= 0)
+    if (file->f_flags & O_NONBLOCK) {
+        if (!mutex_trylock(&d->read_lock))
+            return -EAGAIN;
+    } else if (mutex_lock_interruptible(&d->read_lock))
+        return -ERESTARTSYS;
+    for (;;) {
+        ret = state_error(d);
+        if (ret)
             break;
-
-        if (sur->urb->status == -EINPROGRESS)
-            continue;
-
-        spin_lock_irqsave(&dev->tx_lock, flags);
-        if (kfifo_is_empty(&dev->tx_fifo)) {
-            spin_unlock_irqrestore(&dev->tx_lock, flags);
+        if (!kfifo_is_empty(&d->rx_fifo)) {
+            /* Один читатель и один сериализованный производитель FIFO. */
+            ret = kfifo_to_user(&d->rx_fifo, buf,
+                                min_t(size_t, count, RX_FIFO_SIZE), &copied);
             break;
         }
-        len = kfifo_len(&dev->tx_fifo);
-        if (len > URB_BUF_SIZE)
-            len = URB_BUF_SIZE;
-        kfifo_out(&dev->tx_fifo, sur->buffer, len);
-        spin_unlock_irqrestore(&dev->tx_lock, flags);
-
-        atomic_dec(&dev->tx_urbs_free);
-
-        usb_fill_bulk_urb(sur->urb, dev->udev,
-                          usb_sndbulkpipe(dev->udev, dev->bulk_out_addr),
-                          sur->buffer, len,
-                          stm32_tx_callback, sur);
-        ret = usb_submit_urb(sur->urb, GFP_KERNEL);
-        if (ret) {
-            atomic_inc(&dev->tx_urbs_free);
-            pr_err("stm32_usb: submit failed: %d\n", ret);
+        if (file->f_flags & O_NONBLOCK) {
+            ret = -EAGAIN;
             break;
         }
+        ret = wait_event_interruptible(d->rx_wait,
+            state_error(d) || !kfifo_is_empty(&d->rx_fifo));
+        if (ret)
+            break;
     }
-
-    return copied;
+    mutex_unlock(&d->read_lock);
+    return copied ? (ssize_t)copied : ret;
 }
-static __poll_t stm32_poll(struct file *file,
-                          poll_table *wait)
+/* Прямая запись в свободный DMA-буфер: TX FIFO больше не нужен.
+ * write_lock сохраняет порядок отправки; callback освобождает слот.
+ */
+static ssize_t stm32_write(struct file *file, const char __user *buf,
+                           size_t count, loff_t *pos)
 {
-    struct stm32_usb_dev *dev = file->private_data;
+    struct stm32_dev *d = file->private_data;
+    size_t done = 0, len;
+    struct stm32_slot *s;
+    unsigned long flags;
+    int i, ret = 0;
+    if (!count)
+        return 0;
+    if (file->f_flags & O_NONBLOCK) {
+        if (!mutex_trylock(&d->write_lock))
+            return -EAGAIN;
+    } else if (mutex_lock_interruptible(&d->write_lock))
+        return -ERESTARTSYS;
+    while (done < count) {
+        spin_lock_irqsave(&d->lock, flags);
+        ret = state_error(d);
+        s = NULL;
+        if (!ret)
+            for (i = 0; i < NUM_TX_URBS; i++)
+                if (!d->tx[i].busy) {
+                    s = &d->tx[i];
+                    s->busy = true;
+                    break;
+                }
+        spin_unlock_irqrestore(&d->lock, flags);
+        if (ret)
+            break;
+        if (!s) {
+            if (done || (file->f_flags & O_NONBLOCK)) {
+                ret = -EAGAIN;
+                break;
+            }
+            ret = wait_event_interruptible(d->tx_wait, state_error(d) ||
+                        READ_ONCE(d->tx_pending) < NUM_TX_URBS);
+            if (ret)
+                break;
+            continue;
+        }
+        len = min_t(size_t, count - done, TX_URB_BUF_SIZE);
+        if (copy_from_user(s->buf, buf + done, len)) {
+            spin_lock_irqsave(&d->lock, flags);
+            s->busy = false;
+            spin_unlock_irqrestore(&d->lock, flags);
+            ret = -EFAULT;
+            break;
+        }
+        spin_lock_irqsave(&d->lock, flags);
+        ret = state_error(d);
+        if (!ret) {
+            s->urb->transfer_buffer_length = len;
+            d->tx_pending++;
+            ret = usb_submit_urb(s->urb, GFP_ATOMIC);
+            if (ret) {
+                d->tx_pending--;
+                fail_locked(d, ret);
+            }
+        }
+        if (ret)
+            s->busy = false;
+        spin_unlock_irqrestore(&d->lock, flags);
+        if (ret)
+            break;
+        done += len;
+    }
+    mutex_unlock(&d->write_lock);
+    wake_all(d);
+    return done ? (ssize_t)done : ret;
+}
+static int stm32_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+{
+    struct stm32_dev *d = file->private_data;
+    int ret;
+    if (mutex_lock_interruptible(&d->write_lock))
+        return -ERESTARTSYS;
+    ret = wait_event_interruptible(d->tx_wait, state_error(d) ||
+                                  !READ_ONCE(d->tx_pending));
+    if (!ret)
+        ret = state_error(d);
+    mutex_unlock(&d->write_lock);
+    wake_up_interruptible(&d->tx_wait);
+    return ret;
+}
+static __poll_t stm32_poll(struct file *file, poll_table *wait)
+{
+    struct stm32_dev *d = file->private_data;
     __poll_t mask = 0;
-
-    poll_wait(file, &dev->rx_wait, wait);
-    poll_wait(file, &dev->tx_wait, wait);
-
-    if (!READ_ONCE(dev->device_present))
+    poll_wait(file, &d->rx_wait, wait);
+    poll_wait(file, &d->tx_wait, wait);
+    if (!READ_ONCE(d->present))
         return EPOLLERR | EPOLLHUP;
-
-    if (!kfifo_is_empty(&dev->rx_fifo))
+    if (READ_ONCE(d->error))
+        return EPOLLERR;
+    if (!kfifo_is_empty(&d->rx_fifo))
         mask |= EPOLLIN | EPOLLRDNORM;
-
-    if (kfifo_avail(&dev->tx_fifo) > 0)
+    if (READ_ONCE(d->tx_pending) < NUM_TX_URBS)
         mask |= EPOLLOUT | EPOLLWRNORM;
-
     return mask;
 }
-
 static const struct file_operations stm32_fops = {
-    .owner   = THIS_MODULE,
-    .open    = stm32_open,
-    .release = stm32_release,
-    .read    = stm32_read,
-    .write   = stm32_write,
-    .fsync   = stm32_fsync,  
-    .poll    = stm32_poll,
+    .owner = THIS_MODULE, .open = stm32_open, .release = stm32_release,
+    .read = stm32_read, .write = stm32_write, .poll = stm32_poll,
+    .fsync = stm32_fsync,
 };
-
-/* ============================================================
- * stm32_probe_cleanup - освобождает все ресурсы, выделенные в probe
- *
- * Вызывается при любой ошибке в stm32_probe.
- * Флаги показывают, что именно уже было создано.
- * ============================================================ */
-static void stm32_probe_cleanup(struct stm32_usb_dev *dev,
-                                 bool device_ok,
-                                 bool cdev_ok,
-                                 bool rx_fifo_ok,
-                                 bool tx_fifo_ok,
-                                 bool g_dev_set)
+static int stm32_probe(struct usb_interface *intf, const struct usb_device_id *id)
 {
-    int i;
-
-    if (!dev)
-        return;
-
-    /* Освобождаем все RX URB (usb_kill_urb безопасен и для неотправленных) */
-    for (i = 0; i < NUM_RX_URBS; i++) {
-        struct stm32_urb *sur = &dev->rx_urbs[i];
-
-        if (sur->urb) {
-            usb_kill_urb(sur->urb);
-            usb_free_urb(sur->urb);
-            sur->urb = NULL;
-        }
-        if (sur->buffer) {
-            kfree(sur->buffer);
-            sur->buffer = NULL;
-        }
-    }
-
-    /* Освобождаем все TX URB (они не отправлялись) */
-    for (i = 0; i < NUM_TX_URBS; i++) {
-        struct stm32_urb *sur = &dev->tx_urbs[i];
-
-        if (sur->urb) {
-            usb_free_urb(sur->urb);
-            sur->urb = NULL;
-        }
-        if (sur->buffer) {
-            kfree(sur->buffer);
-            sur->buffer = NULL;
-        }
-    }
-
-    /* Откатываем регистрации (в обратном порядке) */
-    if (device_ok)
-        device_destroy(stm32_class, dev_num);
-    if (cdev_ok)
-        cdev_del(&dev->cdev);
-    if (tx_fifo_ok)
-        kfifo_free(&dev->tx_fifo);
-    if (rx_fifo_ok)
-        kfifo_free(&dev->rx_fifo);
-    if (g_dev_set)
-        g_dev = NULL;
-
-    kfree(dev);
-}
-
-//USB PROBE
- static int stm32_probe(struct usb_interface *interface,
-                       const struct usb_device_id *id)
-{
-    struct stm32_usb_dev *dev;
-    struct usb_host_interface *iface_desc;
+    struct stm32_dev *d;
+    struct usb_host_interface *alt = intf->cur_altsetting;
     struct usb_endpoint_descriptor *ep;
-    struct device *stm32_device;
-    int i, retval;
-
-    //Флаги состояния для очистки
-    bool rx_fifo_ok = false;
-    bool tx_fifo_ok = false;
-    bool cdev_ok    = false;
-    bool device_ok  = false;
-    bool g_dev_set  = false;
-
-    pr_info("stm32_usb: Probe (interface %d)\n",
-            interface->cur_altsetting->desc.bInterfaceNumber);
-
-    // 1. Захватываем только интерфейс 1 (CDC Data) 
-    if (interface->cur_altsetting->desc.bInterfaceNumber != 1) {
-        pr_info("stm32_usb: Skipping interface %d\n",
-                interface->cur_altsetting->desc.bInterfaceNumber);
+    struct device *node;
+    unsigned long flags;
+    int i, ret;
+    if (alt->desc.bInterfaceNumber != 1)
         return -ENODEV;
-    }
-
-    // 2. Выделяем структуру устройства 
-    dev = kzalloc(sizeof(*dev), GFP_KERNEL);
-    if (!dev)
+    d = kzalloc(sizeof(*d), GFP_KERNEL);
+    if (!d)
         return -ENOMEM;
-
-    dev->udev = interface_to_usbdev(interface);
-    dev->interface = interface;
-    dev->device_present = true;
-
-    spin_lock_init(&dev->rx_lock);
-    spin_lock_init(&dev->tx_lock);
-    init_waitqueue_head(&dev->rx_wait);
-    init_waitqueue_head(&dev->tx_wait);
-    atomic_set(&dev->tx_urbs_free, NUM_TX_URBS);
-
-    // 3. RX FIFO
-    if (kfifo_alloc(&dev->rx_fifo, RX_FIFO_SIZE, GFP_KERNEL)) {
-        pr_err("stm32_usb: rx_fifo alloc failed\n");
-        kfree(dev);
-        return -ENOMEM;
+    kref_init(&d->ref);
+    d->udev = usb_get_dev(interface_to_usbdev(intf));
+    spin_lock_init(&d->lock);
+    mutex_init(&d->read_lock);
+    mutex_init(&d->write_lock);
+    init_waitqueue_head(&d->rx_wait);
+    init_waitqueue_head(&d->tx_wait);
+    for (i = 0; i < alt->desc.bNumEndpoints; i++) {
+        ep = &alt->endpoint[i].desc;
+        if (!d->in_ep && usb_endpoint_is_bulk_in(ep))
+            d->in_ep = ep->bEndpointAddress;
+        if (!d->out_ep && usb_endpoint_is_bulk_out(ep))
+            d->out_ep = ep->bEndpointAddress;
     }
-    rx_fifo_ok = true;
-
-    // 4. TX FIFO
-    if (kfifo_alloc(&dev->tx_fifo, TX_FIFO_SIZE, GFP_KERNEL)) {
-        pr_err("stm32_usb: tx_fifo alloc failed\n");
-        kfifo_free(&dev->rx_fifo);
-        kfree(dev);
-        return -ENOMEM;
-    }
-    tx_fifo_ok = true;
-
-    // 5. Поиск BULK-эндпоинтов
-    iface_desc = interface->cur_altsetting;
-    for (i = 0; i < iface_desc->desc.bNumEndpoints; i++) {
-        ep = &iface_desc->endpoint[i].desc;
-
-        pr_info("stm32_usb: EP 0x%02X type %d maxpacket %d\n",
-                ep->bEndpointAddress,
-                ep->bmAttributes & USB_ENDPOINT_XFERTYPE_MASK,
-                ep->wMaxPacketSize);
-
-        if (!dev->bulk_in_addr && usb_endpoint_is_bulk_in(ep)) {
-            dev->bulk_in_addr = ep->bEndpointAddress;
-            dev->bulk_in_size = ep->wMaxPacketSize;
-        }
-        if (!dev->bulk_out_addr && usb_endpoint_is_bulk_out(ep)) {
-            dev->bulk_out_addr = ep->bEndpointAddress;
-            dev->bulk_out_size = ep->wMaxPacketSize;
-        }
-    }
-
-    if (!dev->bulk_in_addr || !dev->bulk_out_addr) {
-        pr_err("stm32_usb: BULK endpoints not found\n");
-        kfifo_free(&dev->tx_fifo);
-        kfifo_free(&dev->rx_fifo);
-        kfree(dev);
-        return -ENODEV;
-    }
-
-    pr_info("stm32_usb: BULK IN=0x%02X OUT=0x%02X, URB=%d bytes x %d\n",
-            dev->bulk_in_addr, dev->bulk_out_addr,
-            URB_BUF_SIZE, NUM_RX_URBS);
-
-    usb_set_intfdata(interface, dev);
-
-    //6. Регистрируем символьное устройство
-    cdev_init(&dev->cdev, &stm32_fops);
-    dev->cdev.owner = THIS_MODULE;
-    retval = cdev_add(&dev->cdev, dev_num, 1);
-    if (retval) {
-        pr_err("stm32_usb: cdev_add failed: %d\n", retval);
-        kfifo_free(&dev->tx_fifo);
-        kfifo_free(&dev->rx_fifo);
-        kfree(dev);
-        return retval;
-    }
-    cdev_ok = true;
-
-    g_dev = dev;
-    g_dev_set = true;
-
-    //7. Создаём /dev/stm32_usb
-    stm32_device = device_create(stm32_class, NULL, dev_num, NULL, "stm32_usb");
-    if (IS_ERR(stm32_device)) {
-        retval = PTR_ERR(stm32_device);
-        pr_err("stm32_usb: device_create failed: %d\n", retval);
-        g_dev = NULL;
-        cdev_del(&dev->cdev);
-        kfifo_free(&dev->tx_fifo);
-        kfifo_free(&dev->rx_fifo);
-        kfree(dev);
-        return retval;
-    }
-    device_ok = true;
-    pr_info("stm32_usb: /dev/stm32_usb created\n");
-
-    /* ============================================================
-     * 8. АЛЛОКАЦИЯ И ЗАПУСК RX URB (ключевой момент для скорости!)
-     * ============================================================ */
+    ret = -ENODEV;
+    if (!d->in_ep || !d->out_ep)
+        goto fail;
+    ret = kfifo_alloc(&d->rx_fifo, RX_FIFO_SIZE, GFP_KERNEL);
+    if (ret)
+        goto fail;
     for (i = 0; i < NUM_RX_URBS; i++) {
-        struct stm32_urb *sur = &dev->rx_urbs[i];
-
-        sur->dev = dev;
-        sur->dir = 0;
-
-        /* 8.1. Буфер */
-        sur->buffer = kmalloc(URB_BUF_SIZE, GFP_KERNEL);
-        if (!sur->buffer) {
-            pr_err("stm32_usb: rx buffer %d alloc failed\n", i);
-            stm32_probe_cleanup(dev, device_ok, cdev_ok,
-                                rx_fifo_ok, tx_fifo_ok, g_dev_set);
-            return -ENOMEM;
-        }
-
-        //8.2. URB 
-        sur->urb = usb_alloc_urb(0, GFP_KERNEL);
-        if (!sur->urb) {
-            pr_err("stm32_usb: rx urb %d alloc failed\n", i);
-            stm32_probe_cleanup(dev, device_ok, cdev_ok,
-                                rx_fifo_ok, tx_fifo_ok, g_dev_set);
-            return -ENOMEM;
-        }
-
-        //8.3. Заполняем и отправляем 
-        usb_fill_bulk_urb(sur->urb, dev->udev,
-                          usb_rcvbulkpipe(dev->udev, dev->bulk_in_addr),
-                          sur->buffer, URB_BUF_SIZE,
-                          stm32_rx_callback, sur);
-
-        retval = usb_submit_urb(sur->urb, GFP_KERNEL);
-        if (retval) {
-            pr_err("stm32_usb: rx submit %d failed: %d\n", i, retval);
-            stm32_probe_cleanup(dev, device_ok, cdev_ok,
-                                rx_fifo_ok, tx_fifo_ok, g_dev_set);
-            return retval;
-        }
+        ret = alloc_slot(d, &d->rx[i], true);
+        if (ret)
+            goto fail;
     }
-
-    // 9. Аллокация TX URB (пока не отправляем)
-     for (i = 0; i < NUM_TX_URBS; i++) {
-        struct stm32_urb *sur = &dev->tx_urbs[i];
-
-        sur->dev = dev;
-        sur->dir = 1;
-
-        /* 9.1. Буфер */
-        sur->buffer = kmalloc(URB_BUF_SIZE, GFP_KERNEL);
-        if (!sur->buffer) {
-            pr_err("stm32_usb: tx buffer %d alloc failed\n", i);
-            stm32_probe_cleanup(dev, device_ok, cdev_ok,
-                                rx_fifo_ok, tx_fifo_ok, g_dev_set);
-            return -ENOMEM;
-        }
-
-        // 9.2. URB
-        sur->urb = usb_alloc_urb(0, GFP_KERNEL);
-        if (!sur->urb) {
-            pr_err("stm32_usb: tx urb %d alloc failed\n", i);
-            stm32_probe_cleanup(dev, device_ok, cdev_ok,
-                                rx_fifo_ok, tx_fifo_ok, g_dev_set);
-            return -ENOMEM;
-        }
+    for (i = 0; i < NUM_TX_URBS; i++) {
+        ret = alloc_slot(d, &d->tx[i], false);
+        if (ret)
+            goto fail;
     }
-
-    pr_info("stm32_usb: HS driver ready, %d RX URBs in flight\n", NUM_RX_URBS);
+    mutex_lock(&reg_lock);
+    if (active) {
+        ret = -EBUSY;
+        goto unlock_fail;
+    }
+    spin_lock_irqsave(&d->lock, flags);
+    WRITE_ONCE(d->present, true);
+    for (i = 0; i < NUM_RX_URBS; i++) {
+        ret = usb_submit_urb(d->rx[i].urb, GFP_ATOMIC);
+        if (ret)
+            break;
+    }
+    spin_unlock_irqrestore(&d->lock, flags);
+    if (ret)
+        goto unlock_fail;
+    node = device_create(stm32_class, &intf->dev, dev_num, NULL, "stm32_usb");
+    if (IS_ERR(node)) {
+        ret = PTR_ERR(node);
+        goto unlock_fail;
+    }
+    usb_set_intfdata(intf, d);
+    active = d;
+    mutex_unlock(&reg_lock);
+    dev_info(&intf->dev, "stm32_usb ready: RX %d x %d, TX %d x %d\n",
+             NUM_RX_URBS, RX_URB_BUF_SIZE, NUM_TX_URBS, TX_URB_BUF_SIZE);
     return 0;
+unlock_fail:
+    mutex_unlock(&reg_lock);
+fail:
+    stop_dev(d);
+    kref_put(&d->ref, destroy_dev);
+    return ret;
 }
-
-// USB DISCONNECT
-static void stm32_disconnect(struct usb_interface *interface)
+static void stm32_disconnect(struct usb_interface *intf)
 {
-    struct stm32_usb_dev *dev = usb_get_intfdata(interface);
-    int i;
-
-    pr_info("stm32_usb: Disconnect\n");
-
-    if (!dev)
+    struct stm32_dev *d = usb_get_intfdata(intf);
+    if (!d)
         return;
-
-    dev->device_present = false;
-
-    // Будим всех, кто ждёт
-    wake_up_interruptible(&dev->rx_wait);
-    wake_up_interruptible(&dev->tx_wait);
-
-    // Убиваем все URB
-    for (i = 0; i < NUM_RX_URBS; i++) {
-        struct stm32_urb *sur = &dev->rx_urbs[i];
-        if (sur->urb)
-            usb_kill_urb(sur->urb);
-    }
-    for (i = 0; i < NUM_TX_URBS; i++) {
-        struct stm32_urb *sur = &dev->tx_urbs[i];
-        if (sur->urb)
-            usb_kill_urb(sur->urb);
-    }
-
-    // Освобождаем память 
-    for (i = 0; i < NUM_RX_URBS; i++) {
-        struct stm32_urb *sur = &dev->rx_urbs[i];
-        if (sur->urb)
-            usb_free_urb(sur->urb);
-        if (sur->buffer)
-            kfree(sur->buffer);
-    }
-    for (i = 0; i < NUM_TX_URBS; i++) {
-        struct stm32_urb *sur = &dev->tx_urbs[i];
-        if (sur->urb)
-            usb_free_urb(sur->urb);
-        if (sur->buffer)
-            kfree(sur->buffer);
-    }
-
-    kfifo_free(&dev->rx_fifo);
-    kfifo_free(&dev->tx_fifo);
-
+    mutex_lock(&reg_lock);
+    usb_set_intfdata(intf, NULL);
+    active = NULL;
     device_destroy(stm32_class, dev_num);
-    cdev_del(&dev->cdev);
-
-    usb_set_intfdata(interface, NULL);
-    kfree(dev);
-    g_dev = NULL;
-
-    pr_info("stm32_usb: Disconnected\n");
+    stop_dev(d);
+    mutex_unlock(&reg_lock);
+    kref_put(&d->ref, destroy_dev);
 }
-
-//ID TABLE / DRIVER
- static struct usb_device_id stm32_table[] = {
-    { USB_DEVICE(VENDOR_ID, PRODUCT_ID) },
-    {},
+static const struct usb_device_id stm32_table[] = {
+    { USB_DEVICE(VENDOR_ID, PRODUCT_ID) }, { }
 };
 MODULE_DEVICE_TABLE(usb, stm32_table);
-
 static struct usb_driver stm32_driver = {
-    .name       = "stm32_usb",
-    .id_table   = stm32_table,
-    .probe      = stm32_probe,
-    .disconnect = stm32_disconnect,
+    .name = "stm32_usb", .id_table = stm32_table,
+    .probe = stm32_probe, .disconnect = stm32_disconnect,
 };
-
-//INIT / EXIT
- static int __init stm32_init(void)
+static int __init stm32_init(void)
 {
-    int retval;
-
-    pr_info("stm32_usb: Init (High-Speed driver)\n");
-
-    retval = alloc_chrdev_region(&dev_num, 0, 1, "stm32_usb");
-    if (retval)
-        return retval;
-
+    int ret = alloc_chrdev_region(&dev_num, 0, 1, "stm32_usb");
+    if (ret)
+        return ret;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 4, 0)
     stm32_class = class_create("stm32_class");
+#else
+    stm32_class = class_create(THIS_MODULE, "stm32_class");
+#endif
     if (IS_ERR(stm32_class)) {
-        retval = PTR_ERR(stm32_class);
-        unregister_chrdev_region(dev_num, 1);
-        return retval;
+        ret = PTR_ERR(stm32_class);
+        goto unregister;
     }
-
-    retval = usb_register(&stm32_driver);
-    if (retval) {
-        class_destroy(stm32_class);
-        unregister_chrdev_region(dev_num, 1);
-        return retval;
-    }
-
-    pr_info("stm32_usb: Driver registered\n");
-    return 0;
+    cdev_init(&stm32_cdev, &stm32_fops);
+    stm32_cdev.owner = THIS_MODULE;
+    ret = cdev_add(&stm32_cdev, dev_num, 1);
+    if (ret)
+        goto destroy_class;
+    ret = usb_register(&stm32_driver);
+    if (!ret)
+        return 0;
+    cdev_del(&stm32_cdev);
+destroy_class:
+    class_destroy(stm32_class);
+unregister:
+    unregister_chrdev_region(dev_num, 1);
+    return ret;
 }
-
 static void __exit stm32_exit(void)
 {
-    pr_info("stm32_usb: Exit\n");
     usb_deregister(&stm32_driver);
+    cdev_del(&stm32_cdev);
     class_destroy(stm32_class);
     unregister_chrdev_region(dev_num, 1);
 }
-
 module_init(stm32_init);
 module_exit(stm32_exit);
-
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("Your Name");
-MODULE_DESCRIPTION("STM32 USB High-Speed driver with multiple URBs");
+MODULE_DESCRIPTION("STM32 asynchronous USB Bulk driver");

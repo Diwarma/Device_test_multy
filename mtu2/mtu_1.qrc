@@ -1,0 +1,32 @@
+<RCC>
+    <qresource prefix="/">
+        <file>res/ValidCommand.ico</file>
+        <file>res/bmp00001.bmp</file>
+        <file>res/bmp00002.bmp</file>
+        <file>res/icon1.ico</file>
+        <file>res/icon2.ico</file>
+        <file alias="arrow_rotate">res/dop/arrow_rotate_anticlockwise_3938.png</file>
+        <file alias="transmitter">res/dop/diagram_v2-14_4126.png</file>
+        <file alias="rams">res/dop/hwbrowser_9695.png</file>
+        <file alias="base_control">res/dop/control_equalizer_blue_4492.png</file>
+        <file alias="hardware">res/dop/hardware_8356.png</file>
+        <file>res/dop/application_form_edit_2379.png</file>
+        <file>res/dop/gkdebconf-icon_7990.png</file>
+        <file>res/dop/kde-folder-open_4963.png</file>
+        <file>res/dop/filesaveas_5096.png</file>
+        <file>res/dop/alert_1109.png</file>
+        <file>res/dop/blueclock_7848.png</file>
+        <file>res/dop/exclamation_2718.png</file>
+        <file>res/dop/gksu_3386.png</file>
+        <file>res/dop/gnome-shutdown_6280.png</file>
+        <file>res/dop/kate_1214.png</file>
+        <file>res/dop/kbugbuster_7196.png</file>
+        <file>res/dop/manilla-folder-saved-search_9290.png</file>
+        <file>res/dop/package-broken_7402.png</file>
+        <file>res/dop/system-help_1171.png</file>
+        <file>res/dop/add_1299.png</file>
+        <file>res/dop/add_5668.png</file>
+        <file>res/dop/viewdetailed_128_add.png</file>
+        <file>res/bmp00004.bmp</file>
+    </qresource>
+</RCC>

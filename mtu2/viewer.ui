@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Viewer</class>
+ <widget class="QDialog" name="Viewer">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>812</width>
+    <height>620</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Просмотр файлов ОФДАТ и трасс режимов</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="mtu_1.qrc">
+    <normaloff>:/res/dop/kate_1214.png</normaloff>:/res/dop/kate_1214.png</iconset>
+  </property>
+  <layout class="QGridLayout" name="gridLayout" columnstretch="8,0,0">
+   <item row="4" column="0">
+    <widget class="QGroupBox" name="groupBox">
+     <property name="title">
+      <string>Поиск :</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_2" columnstretch="1,1,1,1,1,0,0,0,0,0">
+      <item row="0" column="8">
+       <widget class="QRadioButton" name="up">
+        <property name="text">
+         <string>Вверх</string>
+        </property>
+        <property name="checked">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0" colspan="5">
+       <widget class="QLineEdit" name="line"/>
+      </item>
+      <item row="0" column="7">
+       <widget class="QCheckBox" name="checkWhole">
+        <property name="text">
+         <string>Слово целиком</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="6">
+       <widget class="QCheckBox" name="checkRegs">
+        <property name="text">
+         <string>Учитывать регистр</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="5">
+       <widget class="QPushButton" name="butFind">
+        <property name="text">
+         <string>Искать</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="9">
+       <widget class="QRadioButton" name="down">
+        <property name="text">
+         <string> Вниз</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="4" column="2">
+    <widget class="QPushButton" name="butClose">
+     <property name="text">
+      <string>Закрыть</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0" rowspan="2" colspan="3">
+    <widget class="QPlainTextEdit" name="text">
+     <property name="font">
+      <font>
+       <family>Courier New</family>
+       <pointsize>9</pointsize>
+       <weight>50</weight>
+       <italic>false</italic>
+       <bold>false</bold>
+       <kerning>true</kerning>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font: 9pt &quot;Courier New&quot;; line-height: 50%;
+</string>
+     </property>
+     <property name="documentTitle">
+      <string/>
+     </property>
+     <property name="plainText">
+      <string>Откройте необходимый файл (кнопка &quot;Открыть файл&quot;)...</string>
+     </property>
+     <property name="overwriteMode">
+      <bool>true</bool>
+     </property>
+     <property name="textInteractionFlags">
+      <set>Qt::TextSelectableByKeyboard|Qt::TextSelectableByMouse</set>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="QPushButton" name="butOpen">
+     <property name="text">
+      <string>Открыть файл</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <tabstops>
+  <tabstop>line</tabstop>
+  <tabstop>butFind</tabstop>
+  <tabstop>text</tabstop>
+ </tabstops>
+ <resources>
+  <include location="mtu_1.qrc"/>
+ </resources>
+ <connections>
+  <connection>
+   <sender>butClose</sender>
+   <signal>clicked()</signal>
+   <receiver>Viewer</receiver>
+   <slot>accept()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>767</x>
+     <y>571</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>743</x>
+     <y>510</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

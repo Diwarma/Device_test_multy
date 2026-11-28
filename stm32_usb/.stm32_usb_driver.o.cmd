@@ -1146,6 +1146,12 @@ deps_/home/diana/Work/HS_dev/stm32_usb/stm32_usb_driver.o := \
   /usr/src/linux-headers-6.12.107+deb13-common/include/linux/pm_runtime.h \
   /usr/src/linux-headers-6.12.107+deb13-common/include/linux/cdev.h \
   /usr/src/linux-headers-6.12.107+deb13-common/include/linux/kfifo.h \
+  /usr/src/linux-headers-6.12.107+deb13-common/include/linux/poll.h \
+  /usr/src/linux-headers-6.12.107+deb13-common/include/uapi/linux/poll.h \
+  arch/x86/include/generated/uapi/asm/poll.h \
+  /usr/src/linux-headers-6.12.107+deb13-common/include/uapi/asm-generic/poll.h \
+  /usr/src/linux-headers-6.12.107+deb13-common/include/uapi/linux/eventpoll.h \
+  include/generated/uapi/linux/version.h \
 
 /home/diana/Work/HS_dev/stm32_usb/stm32_usb_driver.o: $(deps_/home/diana/Work/HS_dev/stm32_usb/stm32_usb_driver.o)
 

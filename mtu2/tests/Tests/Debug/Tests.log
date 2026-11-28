@@ -1,0 +1,107 @@
+﻿Построение начато 10.03.2022 15:07:39.
+     1>Проект "d:\work\design\MTU_QT\MTU\tests\Tests\Tests.vcxproj" в узле 2 (целевые объекты Rebuild).
+     1>ClCompile:
+         C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\bin\CL.exe /c /I..\..\..\..\..\rtl2_v5.5\rtl2\include /Ic:\Qt\Qt5.3.2\5.3\msvc2012_opengl\\include /Ic:\Qt\Qt5.3.2\5.3\msvc2012_opengl\\include\QtGui /Ic:\Qt\Qt5.3.2\5.3\msvc2012_opengl\\include\QtWidgets /Ic:\Qt\Qt5.3.2\5.3\msvc2012_opengl\\include\QtXml /Ic:\Qt\Qt5.3.2\5.3\msvc2012_opengl\\include\QtCore /ZI /nologo /W3 /WX- /Od /Oy- /D WIN32 /D _DEBUG /D _CONSOLE /D _UNICODE /D UNICODE /Gm /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Debug\\" /Fd"Debug\vc110.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\ExCh.cpp ..\..\includer.cpp ..\..\Log.cpp ..\..\N2Phelper.cpp ..\..\TaskSerialize.cpp stdafx.cpp Tests.cpp
+         Tests.cpp
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(53): error C2039: mess: не является членом "TESTS_SETUP::RoundsTest"
+                 d:\work\design\mtu_qt\mtu\includer.h(1039): см. объявление "TESTS_SETUP::RoundsTest"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(53): error C2228: выражение слева от ".type" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(54): error C2039: mess: не является членом "TESTS_SETUP::RoundsTest"
+                 d:\work\design\mtu_qt\mtu\includer.h(1039): см. объявление "TESTS_SETUP::RoundsTest"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(54): error C2228: выражение слева от ".com1" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(54): error C2228: выражение слева от ".partsCW" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(54): error C2228: выражение слева от ".wc" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(55): error C2039: mess: не является членом "TESTS_SETUP::RoundsTest"
+                 d:\work\design\mtu_qt\mtu\includer.h(1039): см. объявление "TESTS_SETUP::RoundsTest"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(55): error C2228: выражение слева от ".com2" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(55): error C2228: выражение слева от ".partsCW" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(55): error C2228: выражение слева от ".wc" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(57): error C2039: bc: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(57): error C2228: выражение слева от ".on" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(58): error C2039: bc: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(58): error C2228: выражение слева от ".off" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(60): error C2039: mode: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(61): error C2039: mode_alter_status: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(62): error C2039: mode_extended: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(63): error C2039: off_filter: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(64): error C2039: rt: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(64): error C2228: выражение слева от ".diapason" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(65): error C2039: stopTestsOnError: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(66): error C2039: time_gap: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(157): error C2039: mess: не является членом "TESTS_SETUP::RoundsTest"
+                 d:\work\design\mtu_qt\mtu\includer.h(1039): см. объявление "TESTS_SETUP::RoundsTest"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(157): error C2228: выражение слева от ".type" должно представлять класс, структуру или объединение
+                 d:\work\design\mtu_qt\mtu\includer.h(1039): см. объявление "TESTS_SETUP::RoundsTest"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(158): error C2039: mess: не является членом "TESTS_SETUP::RoundsTest"
+                 d:\work\design\mtu_qt\mtu\includer.h(1039): см. объявление "TESTS_SETUP::RoundsTest"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(158): error C2228: выражение слева от ".com1" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(158): error C2228: выражение слева от ".partsCW" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(158): error C2228: выражение слева от ".wc" должно представлять класс, структуру или объединение
+                 d:\work\design\mtu_qt\mtu\includer.h(1039): см. объявление "TESTS_SETUP::RoundsTest"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(159): error C2039: mess: не является членом "TESTS_SETUP::RoundsTest"
+                 d:\work\design\mtu_qt\mtu\includer.h(1039): см. объявление "TESTS_SETUP::RoundsTest"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(159): error C2228: выражение слева от ".com2" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(159): error C2228: выражение слева от ".partsCW" должно представлять класс, структуру или объединение
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(159): error C2228: выражение слева от ".wc" должно представлять класс, структуру или объединение
+                 d:\work\design\mtu_qt\mtu\includer.h(1039): см. объявление "TESTS_SETUP::RoundsTest"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(161): error C2039: bc: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(161): error C2228: выражение слева от ".on" должно представлять класс, структуру или объединение
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(162): error C2039: bc: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(162): error C2228: выражение слева от ".off" должно представлять класс, структуру или объединение
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(164): error C2039: mode: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(165): error C2039: mode_alter_status: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(166): error C2039: mode_extended: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(167): error C2039: off_filter: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(168): error C2039: rt: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(168): error C2228: выражение слева от ".diapason" должно представлять класс, структуру или объединение
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(169): error C2039: stopTestsOnError: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+     1>d:\work\design\mtu_qt\mtu\tests\tests\tests.cpp(170): error C2039: time_gap: не является членом "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+                 d:\work\design\mtu_qt\mtu\includer.h(375): см. объявление "TUNING_TRM"
+         stdafx.cpp
+         TaskSerialize.cpp
+         N2Phelper.cpp
+     1>d:\work\design\mtu_qt\mtu\n2phelper.cpp(51): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 c:\program files (x86)\microsoft visual studio 11.0\vc\include\stdio.h(311): см. объявление "sscanf"
+     1>d:\work\design\mtu_qt\mtu\n2phelper.cpp(54): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 c:\program files (x86)\microsoft visual studio 11.0\vc\include\stdio.h(311): см. объявление "sscanf"
+     1>d:\work\design\mtu_qt\mtu\n2phelper.cpp(55): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 c:\program files (x86)\microsoft visual studio 11.0\vc\include\stdio.h(311): см. объявление "sscanf"
+     1>d:\work\design\mtu_qt\mtu\n2phelper.cpp(63): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 c:\program files (x86)\microsoft visual studio 11.0\vc\include\stdio.h(311): см. объявление "sscanf"
+     1>d:\work\design\mtu_qt\mtu\n2phelper.cpp(71): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 c:\program files (x86)\microsoft visual studio 11.0\vc\include\stdio.h(311): см. объявление "sscanf"
+         Log.cpp
+         includer.cpp
+         ExCh.cpp
+         Создание кода...
+     1>Построение проекта "d:\work\design\MTU_QT\MTU\tests\Tests\Tests.vcxproj" завершено (целевые объекты Rebuild) с ошибкой.
+
+Сбой построения.
+
+Затраченное время: 00:00:06.44

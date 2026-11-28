@@ -1,0 +1,29 @@
+﻿Построение начато 06.02.2023 16:33:32.
+     1>Проект "d:\work\design\MTU_QT\MTU\tests\Tests\Tests.vcxproj" в узле 3 (целевые объекты Rebuild).
+     1>ClCompile:
+         C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\bin\CL.exe /c /Zi /nologo /W3 /WX- /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _CONSOLE /D _UNICODE /D UNICODE /Gm- /EHsc /MD /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Release\\" /Fd"Release\vc110.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\ExCh.cpp ..\..\includer.cpp ..\..\Log.cpp ..\..\N2Phelper.cpp ..\..\TaskSerialize.cpp stdafx.cpp Tests.cpp
+         ExCh.cpp
+         includer.cpp
+     1>d:\work\design\mtu_qt\mtu\includer.h(5): fatal error C1083: Не удается открыть файл включение: rtl2/bc.h: No such file or directory
+         Log.cpp
+         N2Phelper.cpp
+     1>..\..\N2Phelper.cpp(51): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\include\stdio.h(311): см. объявление "sscanf"
+     1>..\..\N2Phelper.cpp(54): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\include\stdio.h(311): см. объявление "sscanf"
+     1>..\..\N2Phelper.cpp(55): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\include\stdio.h(311): см. объявление "sscanf"
+     1>..\..\N2Phelper.cpp(63): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\include\stdio.h(311): см. объявление "sscanf"
+     1>..\..\N2Phelper.cpp(71): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\include\stdio.h(311): см. объявление "sscanf"
+         TaskSerialize.cpp
+     1>d:\work\design\mtu_qt\mtu\includer.h(5): fatal error C1083: Не удается открыть файл включение: rtl2/bc.h: No such file or directory
+         stdafx.cpp
+         Tests.cpp
+     1>d:\work\design\mtu_qt\mtu\includer.h(5): fatal error C1083: Не удается открыть файл включение: rtl2/bc.h: No such file or directory
+     1>Построение проекта "d:\work\design\MTU_QT\MTU\tests\Tests\Tests.vcxproj" завершено (целевые объекты Rebuild) с ошибкой.
+
+Сбой построения.
+
+Затраченное время: 00:00:02.69
