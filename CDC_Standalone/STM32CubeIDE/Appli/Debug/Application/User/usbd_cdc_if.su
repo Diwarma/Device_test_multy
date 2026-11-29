@@ -1,8 +1,8 @@
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:151:15:CDC_Init_HS	8	static
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:167:15:CDC_DeInit_HS	4	static
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:181:15:CDC_Control_HS	16	static
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:236:15:CDC_Receive_HS	16	static
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:261:9:CDC_Transmit_HS	24	static
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:290:15:CDC_TransmitCplt_HS	32	static
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:307:8:CDC_Receive_HS_User	24	static
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:332:10:CDC_Get_Rx_Buffer	4	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:160:15:CDC_Init_HS	8	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:185:15:CDC_DeInit_HS	4	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:199:15:CDC_Control_HS	16	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:254:15:CDC_Receive_HS	24	static,ignoring_inline_asm
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:296:9:CDC_Transmit_HS	24	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:325:15:CDC_TransmitCplt_HS	32	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:346:9:USB_CDC_BufferInit	24	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:360:10:USB_CDC_Read	24	static

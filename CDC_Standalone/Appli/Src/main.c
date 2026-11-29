@@ -62,7 +62,13 @@ void MX_FREERTOS_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+static void LED_Delay(uint32_t count)
+{
+    for (volatile uint32_t i = 0; i < count; i++)
+    {
+        __NOP();
+    }
+}
 /* USER CODE END 0 */
 
 /**
@@ -71,63 +77,45 @@ void MX_FREERTOS_Init(void);
   */
 int main(void)
 {
+    SCB_EnableICache();
+    SCB_EnableDCache();
 
-  /* USER CODE BEGIN 1 */
+    SystemCoreClockUpdate();
+   // HAL_Init();
 
-  /* USER CODE END 1 */
+    __HAL_RCC_GPIOD_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
 
-  /* Enable the CPU Cache */
+    GPIO_InitTypeDef g = {0};
 
-  /* Enable I-Cache---------------------------------------------------------*/
-  SCB_EnableICache();
+    g.Pin = GPIO_PIN_10 | GPIO_PIN_13;
+    g.Mode = GPIO_MODE_OUTPUT_PP;
+    g.Pull = GPIO_NOPULL;
+    g.Speed = GPIO_SPEED_FREQ_LOW;
 
-  /* Enable D-Cache---------------------------------------------------------*/
-  SCB_EnableDCache();
+    HAL_GPIO_Init(GPIOD, &g);
 
-  /* MCU Configuration--------------------------------------------------------*/
+    g.Pin = GPIO_PIN_7;
+    HAL_GPIO_Init(GPIOB, &g);
 
-  /* Update SystemCoreClock variable according to RCC registers values. */
-  SystemCoreClockUpdate();
+    while (1)
+    {
+        HAL_GPIO_WritePin(GPIOD,
+            GPIO_PIN_10 | GPIO_PIN_13, GPIO_PIN_SET);
 
-  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  HAL_Init();
+        HAL_GPIO_WritePin(GPIOB,
+            GPIO_PIN_7, GPIO_PIN_SET);
 
-  /* USER CODE BEGIN Init */
+        LED_Delay(20000000);
 
-  /* USER CODE END Init */
+        HAL_GPIO_WritePin(GPIOD,
+            GPIO_PIN_10 | GPIO_PIN_13, GPIO_PIN_RESET);
 
-  /* USER CODE BEGIN SysInit */
+        HAL_GPIO_WritePin(GPIOB,
+            GPIO_PIN_7, GPIO_PIN_RESET);
 
-  /* USER CODE END SysInit */
-
-  /* Initialize all configured peripherals */
-  MX_GPIO_Init();
-  MX_GPDMA1_Init();
-  MX_UCPD1_Init();
-  /* USER CODE BEGIN 2 */
-
-  /* USER CODE END 2 */
-
-  /* Init scheduler */
-  osKernelInitialize();
-  /* USBPD initialisation ---------------------------------*/
-  MX_USBPD_Init();  /* Call init function for freertos objects (in cmsis_os2.c) */
-  MX_FREERTOS_Init();
-
-  /* Start scheduler */
-  osKernelStart();
-
-  /* We should never get here as control is now taken by the scheduler */
-
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
-  while (1)
-  {
-    /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
-  }
-  /* USER CODE END 3 */
+        LED_Delay(20000000);
+    }
 }
 
 /* USER CODE BEGIN 4 */
@@ -141,11 +129,16 @@ int main(void)
 void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
-  /* User can add his own implementation to report the HAL error return state */
-  __disable_irq();
-  while (1)
-  {
-  }
+
+    __disable_irq();
+
+    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_10, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
+
+    while (1)
+    {
+    }
+
   /* USER CODE END Error_Handler_Debug */
 }
 #ifdef USE_FULL_ASSERT

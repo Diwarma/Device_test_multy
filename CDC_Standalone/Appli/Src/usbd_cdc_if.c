@@ -13,6 +13,10 @@
 
 /* USER CODE BEGIN INCLUDE */
 #include <string.h>
+#include "cmsis_os2.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "stream_buffer.h"
 /* USER CODE END INCLUDE */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -20,15 +24,20 @@
 /* Private macro -------------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-#define APP_RX_DATA_SIZE  2048
-#define APP_TX_DATA_SIZE  2048
+#define USB_RX_STREAM_SIZE 4096U
 
-static uint8_t UserRxBuffer[APP_RX_DATA_SIZE];
-static uint8_t UserTxBuffer[APP_TX_DATA_SIZE];
+static StreamBufferHandle_t usbRxStream = NULL;
 
-uint32_t rxDataLength;
- uint8_t rxDataReady;
-extern USBD_HandleTypeDef hUsbDeviceHS;
+static StaticStreamBuffer_t usbRxStreamControl;
+
+static uint8_t usbRxStreamStorage[
+    USB_RX_STREAM_SIZE + 1U
+];
+
+volatile uint32_t usbRxTotalBytes = 0;
+volatile uint32_t usbRxDroppedBytes = 0;
+
+extern osSemaphoreId_t usbTxSemaphoreHandle;
 /* USER CODE END PV */
 
 /** @addtogroup STM32_USB_OTG_DEVICE_LIBRARY
@@ -151,11 +160,20 @@ USBD_CDC_ItfTypeDef USBD_Interface_fops_HS =
 static int8_t CDC_Init_HS(void)
 {
   /* USER CODE BEGIN 8 */
-rxDataReady = 0;
-rxDataLength = 0;
-  USBD_CDC_SetRxBuffer(&hUsbDeviceHS, &UserRxBuffer[0]);
-  USBD_CDC_ReceivePacket(&hUsbDeviceHS);
-  return USBD_OK;
+
+    USBD_CDC_SetTxBuffer(
+        &hUsbDeviceHS,
+        UserTxBufferHS,
+        0
+    );
+
+    USBD_CDC_SetRxBuffer(
+        &hUsbDeviceHS,
+        UserRxBufferHS
+    );
+
+    return USBD_OK;
+
   /* USER CODE END 8 */
 }
 
@@ -236,18 +254,35 @@ static int8_t CDC_Control_HS(uint8_t cmd, uint8_t* pbuf, uint16_t length)
 static int8_t CDC_Receive_HS(uint8_t* Buf, uint32_t *Len)
 {
   /* USER CODE BEGIN 11 */
-    if(*Len > 0 && *Len <= APP_RX_DATA_SIZE) {
-        // Копируем данные в глобальный буфер
-        memcpy((void*)UserRxBuffer, Buf, *Len);
-        rxDataLength = *Len;
-        rxDataReady = 1;
 
+    BaseType_t higherPriorityTaskWoken = pdFALSE;
+
+    if (usbRxStream != NULL && *Len > 0U)
+    {
+        size_t received;
+
+        received = xStreamBufferSendFromISR(
+            usbRxStream,
+            Buf,
+            *Len,
+            &higherPriorityTaskWoken
+        );
+
+        usbRxTotalBytes += received;
+        usbRxDroppedBytes += (*Len - received);
     }
 
-    // Подготавливаем прием следующего пакета
-    USBD_CDC_SetRxBuffer(&hUsbDeviceHS, &UserRxBuffer[0]);
+    USBD_CDC_SetRxBuffer(
+        &hUsbDeviceHS,
+        UserRxBufferHS
+    );
+
     USBD_CDC_ReceivePacket(&hUsbDeviceHS);
+
+    portYIELD_FROM_ISR(higherPriorityTaskWoken);
+
     return USBD_OK;
+
   /* USER CODE END 11 */
 }
 
@@ -291,47 +326,53 @@ static int8_t CDC_TransmitCplt_HS(uint8_t *Buf, uint32_t *Len, uint8_t epnum)
 {
   uint8_t result = USBD_OK;
   /* USER CODE BEGIN 14 */
-  UNUSED(Buf);
-  UNUSED(Len);
-  UNUSED(epnum);
 
-  extern volatile uint8_t tx_complete_flag;  // Объявляем внешнюю переменную
-  tx_complete_flag = 1;  // Сигнализируем о завершении передачи
+    UNUSED(Buf);
+    UNUSED(Len);
+    UNUSED(epnum);
 
-  return USBD_OK;
+    if (usbTxSemaphoreHandle != NULL)
+    {
+        osSemaphoreRelease(usbTxSemaphoreHandle);
+    }
+
+    return USBD_OK;
+
   /* USER CODE END 14 */
   return result;
 }
 
 /* USER CODE BEGIN PRIVATE_FUNCTIONS_IMPLEMENTATION */
-int8_t CDC_Receive_HS_User (uint8_t* Buf, uint32_t *Len)
+uint8_t USB_CDC_BufferInit(void)
 {
-    // СИГНАЛ: функция вызвана
+    usbRxStream = xStreamBufferCreateStatic(
+        sizeof(usbRxStreamStorage),
+        1,
+        usbRxStreamStorage,
+        &usbRxStreamControl
+    );
 
-    if(rxDataReady) {
-        rxDataReady = 0;
-        uint32_t copy_len = rxDataLength;
-
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, GPIO_PIN_SET);
-        memcpy(Buf, UserRxBuffer, copy_len);
-        *Len = copy_len;
-
-        // СИГНАЛ: данные переданы пользователю!
-        for(int i = 0; i < 3; i++) {
-        	 HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);
-                HAL_Delay(200);
-            }
-        return USBD_OK;
-    }
-
-    *Len = 0;
-    return USBD_FAIL;
+    return (usbRxStream != NULL)
+           ? USBD_OK
+           : USBD_FAIL;
 }
 
-// Новая функция для получения данных
-uint8_t* CDC_Get_Rx_Buffer(void)
+uint32_t USB_CDC_Read(
+    uint8_t *Buf,
+    uint32_t Len,
+    uint32_t Timeout)
 {
-    return UserRxBuffer;
+    if (usbRxStream == NULL)
+    {
+        return 0;
+    }
+
+    return (uint32_t)xStreamBufferReceive(
+        usbRxStream,
+        Buf,
+        Len,
+        pdMS_TO_TICKS(Timeout)
+    );
 }
 /* USER CODE END PRIVATE_FUNCTIONS_IMPLEMENTATION */
 
