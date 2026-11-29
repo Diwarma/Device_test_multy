@@ -44,7 +44,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
-
+volatile uint32_t systickCounter = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -163,7 +163,7 @@ void DebugMon_Handler(void)
 void SysTick_Handler(void)
 {
   /* USER CODE BEGIN SysTick_IRQn 0 */
-
+    systickCounter++;
   /* USER CODE END SysTick_IRQn 0 */
   /* Explicitly clear COUNTFLAG to avoid timing jitter in CMSIS-RTOS V2 */
 #if (configUSE_TICKLESS_IDLE == 0)

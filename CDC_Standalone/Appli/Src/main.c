@@ -81,7 +81,13 @@ int main(void)
     SCB_EnableDCache();
 
     SystemCoreClockUpdate();
-   // HAL_Init();
+    HAL_Init();
+
+    MX_GPIO_Init();
+    MX_GPDMA1_Init();
+    MX_UCPD1_Init();
+
+    /* Ручная инициализация светодиодов */
 
     __HAL_RCC_GPIOD_CLK_ENABLE();
     __HAL_RCC_GPIOB_CLK_ENABLE();
@@ -98,23 +104,17 @@ int main(void)
     g.Pin = GPIO_PIN_7;
     HAL_GPIO_Init(GPIOB, &g);
 
+    /* Инициализация FreeRTOS */
+
+    osKernelInitialize();
+
+    //MX_USBPD_Init();
+    MX_FREERTOS_Init();
+
+    osKernelStart();
+
     while (1)
     {
-        HAL_GPIO_WritePin(GPIOD,
-            GPIO_PIN_10 | GPIO_PIN_13, GPIO_PIN_SET);
-
-        HAL_GPIO_WritePin(GPIOB,
-            GPIO_PIN_7, GPIO_PIN_SET);
-
-        LED_Delay(20000000);
-
-        HAL_GPIO_WritePin(GPIOD,
-            GPIO_PIN_10 | GPIO_PIN_13, GPIO_PIN_RESET);
-
-        HAL_GPIO_WritePin(GPIOB,
-            GPIO_PIN_7, GPIO_PIN_RESET);
-
-        LED_Delay(20000000);
     }
 }
 
@@ -132,8 +132,12 @@ void Error_Handler(void)
 
     __disable_irq();
 
-    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_10, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
+    for (int i = 0; i < 6; i++)
+      {
+          HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
+
+          HAL_Delay(50);
+      }
 
     while (1)
     {

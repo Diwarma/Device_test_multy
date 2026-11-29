@@ -48,6 +48,9 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
+volatile uint32_t rtosErrorCode = 0;
+const char * volatile rtosErrorTask = NULL;
+
 static uint8_t usbEchoBuffer[4096];
 
 volatile uint32_t usbEchoRxBytes = 0;
@@ -110,8 +113,8 @@ void vApplicationStackOverflowHook(
     TaskHandle_t xTask,
     char *pcTaskName)
 {
-    (void)xTask;
-    (void)pcTaskName;
+    rtosErrorCode = 1;
+    rtosErrorTask = pcTaskName;
 
     Error_Handler();
 }
@@ -120,6 +123,8 @@ void vApplicationStackOverflowHook(
 /* USER CODE BEGIN 5 */
 void vApplicationMallocFailedHook(void)
 {
+	rtosErrorCode = 2;
+
     Error_Handler();
 }
 /* USER CODE END 5 */
@@ -196,8 +201,8 @@ void StartUSBTask(void *argument)
 
     for (;;)
     {
-    	HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
-    	HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_10);
+        usbTaskCounter++;
+        HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_10);
         osDelay(500);
     }
 
@@ -219,9 +224,8 @@ void StartFPGATask(void *argument)
 
     for (;;)
     {
-    	fpgaTaskCounter++;
-
-    	HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);
+        fpgaTaskCounter++;
+        HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);
         osDelay(200);
     }
   /* USER CODE END StartFPGATask */
