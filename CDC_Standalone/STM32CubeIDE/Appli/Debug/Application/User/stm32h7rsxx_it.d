@@ -1,5 +1,5 @@
 Application/User/stm32h7rsxx_it.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/stm32h7rsxx_it.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/stm32h7rsxx_it.c \
  ../../../Appli/Inc/main.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_hal.h \
  ../../../Appli/Inc/stm32h7rsxx_hal_conf.h \
@@ -58,11 +58,22 @@ Application/User/stm32h7rsxx_it.o: \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/cmsis_compiler.h \
  ../../../Appli/Inc/usbpd_dpm_core.h ../../../Appli/Inc/usbpd_dpm_conf.h \
  ../../../Appli/Inc/usbpd_dpm_user.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/RTOS2/Include/cmsis_os2.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/inc/usbpd_hw_if.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_def.h \
  ../../../Appli/Inc/usbpd_devices_conf.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_ll_tim.h \
- ../../../Appli/Inc/usbpd_pwr_user.h ../../../Appli/Inc/usbpd_pwr_if.h
+ ../../../Appli/Inc/usbpd_pwr_user.h ../../../Appli/Inc/usbpd_pwr_if.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h \
+ ../../../Appli/Inc/FreeRTOSConfig.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/portable.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/portmacro.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/task.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/list.h
 ../../../Appli/Inc/main.h:
 /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_hal.h:
 ../../../Appli/Inc/stm32h7rsxx_hal_conf.h:
@@ -123,9 +134,20 @@ Application/User/stm32h7rsxx_it.o: \
 ../../../Appli/Inc/usbpd_dpm_core.h:
 ../../../Appli/Inc/usbpd_dpm_conf.h:
 ../../../Appli/Inc/usbpd_dpm_user.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/RTOS2/Include/cmsis_os2.h:
 /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/inc/usbpd_hw_if.h:
 /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_def.h:
 ../../../Appli/Inc/usbpd_devices_conf.h:
 /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_ll_tim.h:
 ../../../Appli/Inc/usbpd_pwr_user.h:
 ../../../Appli/Inc/usbpd_pwr_if.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:
+../../../Appli/Inc/FreeRTOSConfig.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/portable.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/portmacro.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/task.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include/list.h:

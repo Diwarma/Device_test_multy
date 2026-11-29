@@ -79,7 +79,6 @@
 /*---------- -----------*/
 #define USBD_SELF_POWERED     1U
 
-#define USBD_MAX_POWER        50U
 /****************************************/
 /* #define for FS and HS identification */
 #define DEVICE_FS     0

@@ -11,6 +11,7 @@ RM := rm -rf
 -include sources.mk
 -include Middlewares/STM32_USB_Device_Library/subdir.mk
 -include Middlewares/STM32_USBPD_Library/subdir.mk
+-include Middlewares/FreeRTOS/subdir.mk
 -include Drivers/STM32H7RSxx_HAL_Driver/subdir.mk
 -include Drivers/CMSIS/subdir.mk
 -include Drivers/BSP/STM32H7RSxx_Nucleo/subdir.mk
@@ -65,8 +66,8 @@ all: main-build
 main-build: CDC_Standalone_Appli.elf secondary-outputs
 
 # Tool invocations
-CDC_Standalone_Appli.elf CDC_Standalone_Appli.map: $(OBJS) $(USER_OBJS) /home/diana/Загрузки/CDC_Standalone/STM32CubeIDE/Appli/STM32H7S3L8HX_ROMxspi2_app.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "CDC_Standalone_Appli.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"/home/diana/Загрузки/CDC_Standalone/STM32CubeIDE/Appli/STM32H7S3L8HX_ROMxspi2_app.ld" --specs=nosys.specs -Wl,-Map="CDC_Standalone_Appli.map" -Wl,--gc-sections -static -L/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/lib --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+CDC_Standalone_Appli.elf CDC_Standalone_Appli.map: $(OBJS) $(USER_OBJS) /home/diana/Work/HS_dev/CDC_Standalone/STM32CubeIDE/Appli/STM32H7S3L8HX_ROMxspi2_app.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "CDC_Standalone_Appli.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"/home/diana/Work/HS_dev/CDC_Standalone/STM32CubeIDE/Appli/STM32H7S3L8HX_ROMxspi2_app.ld" --specs=nosys.specs -Wl,-Map="CDC_Standalone_Appli.map" -Wl,--gc-sections -static -L/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/lib --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

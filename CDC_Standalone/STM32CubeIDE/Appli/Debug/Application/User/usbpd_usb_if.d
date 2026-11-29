@@ -1,5 +1,5 @@
 Application/User/usbpd_usb_if.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_usb_if.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c \
  ../../../Appli/Inc/main.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_hal.h \
  ../../../Appli/Inc/stm32h7rsxx_hal_conf.h \

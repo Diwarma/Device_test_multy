@@ -62,8 +62,8 @@ all: main-build
 main-build: CDC_Standalone_Boot.elf secondary-outputs
 
 # Tool invocations
-CDC_Standalone_Boot.elf CDC_Standalone_Boot.map: $(OBJS) $(USER_OBJS) /home/diana/Загрузки/CDC_Standalone/STM32CubeIDE/Boot/STM32H7S3L8HX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "CDC_Standalone_Boot.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"/home/diana/Загрузки/CDC_Standalone/STM32CubeIDE/Boot/STM32H7S3L8HX_FLASH.ld" --specs=nosys.specs -Wl,-Map="CDC_Standalone_Boot.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+CDC_Standalone_Boot.elf CDC_Standalone_Boot.map: $(OBJS) $(USER_OBJS) /home/diana/Work/HS_dev/CDC_Standalone/STM32CubeIDE/Boot/STM32H7S3L8HX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "CDC_Standalone_Boot.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"/home/diana/Work/HS_dev/CDC_Standalone/STM32CubeIDE/Boot/STM32H7S3L8HX_FLASH.ld" --specs=nosys.specs -Wl,-Map="CDC_Standalone_Boot.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

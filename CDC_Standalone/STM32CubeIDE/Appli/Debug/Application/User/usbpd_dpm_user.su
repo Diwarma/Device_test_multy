@@ -1,4 +1,4 @@
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_user.c:130:6:USBPD_DPM_WaitForTime	16	static
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_user.c:140:6:USBPD_DPM_UserExecute	16	static
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_user.c:158:6:USBPD_DPM_UserCableDetection	16	static
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_user.c:179:6:USBPD_DPM_Notification	16	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_dpm_user.c:130:6:USBPD_DPM_WaitForTime	16	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_dpm_user.c:143:6:USBPD_DPM_UserExecute	16	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_dpm_user.c:162:6:USBPD_DPM_UserCableDetection	16	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_dpm_user.c:183:6:USBPD_DPM_Notification	16	static

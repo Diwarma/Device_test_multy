@@ -1,8 +1,8 @@
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_cdc_if.c:56:15:CDC_Init_HS	1
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_cdc_if.c:67:15:CDC_DeInit_HS	1
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_cdc_if.c:74:15:CDC_Control_HS	1
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_cdc_if.c:114:15:CDC_Receive_HS	3
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_cdc_if.c:132:9:CDC_Transmit_HS	2
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_cdc_if.c:147:15:CDC_TransmitCplt_HS	1
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_cdc_if.c:162:8:CDC_Receive_HS_User	3
-/home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_cdc_if.c:187:10:CDC_Get_Rx_Buffer	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:151:15:CDC_Init_HS	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:167:15:CDC_DeInit_HS	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:181:15:CDC_Control_HS	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:236:15:CDC_Receive_HS	3
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:261:9:CDC_Transmit_HS	2
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:290:15:CDC_TransmitCplt_HS	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:307:8:CDC_Receive_HS_User	3
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_cdc_if.c:332:10:CDC_Get_Rx_Buffer	1

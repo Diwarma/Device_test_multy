@@ -337,17 +337,17 @@
         <option>
           <name>CCIncludePath2</name>
           <state>$PROJ_DIR$/../../Boot/Inc</state>
-          <state>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Inc</state>
-          <state>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Inc/Legacy</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/boot</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/sal</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/psram</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/sdcard</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/user</state>
-          <state>$PROJ_DIR$/../../../../../../../Drivers/CMSIS/Device/ST/STM32H7RSxx/Include</state>
-          <state>$PROJ_DIR$/../../../../../../../Drivers/CMSIS/Include</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/Legacy</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/boot</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/sal</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/psram</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/sdcard</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/user</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include</state>
         </option>
         <option>
           <name>CCStdIncCheck</name>
@@ -611,7 +611,18 @@
         </option>
         <option>
           <name>AUserIncludes</name>
-          <state></state>
+          <state>$PROJ_DIR$/../../Boot/Inc</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/Legacy</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/boot</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/sal</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/psram</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/sdcard</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_ExtMem_Manager/user</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include</state>
         </option>
         <option>
           <name>AExtraOptionsCheckV2</name>
@@ -1085,25 +1096,31 @@
       <group>
         <name>Boot</name>
         <file>
-          <name>$PROJ_DIR$\..\..\Boot\Src\main.c</name>
+          <name>$PROJ_DIR$/../../Boot/Src/main.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Boot\Src\extmem_manager.c</name>
+          <name>$PROJ_DIR$/../../Boot/Src/gpio.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Boot\Src\stm32h7rsxx_it.c</name>
+          <name>$PROJ_DIR$/../../Boot/Src/extmem_manager.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Boot\Src\stm32h7rsxx_hal_msp.c</name>
+          <name>$PROJ_DIR$/../../Boot/Src/gpdma.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Boot/Src/xspi.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Boot/Src/stm32h7rsxx_it.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Boot/Src/stm32h7rsxx_hal_msp.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Boot/Src/stm32h7rsxx_hal_timebase_tim.c</name>
         </file>
       </group>
     </group>
-  </group>
-  <group>
-    <name>Doc</name>
-    <file>
-      <name>$PROJ_DIR$\..\..\README.md</name>
-    </file>
   </group>
   <group>
     <name>Drivers</name>
@@ -1113,87 +1130,12 @@
         <name>$PROJ_DIR$\..\..\Boot\Src\system_stm32h7rsxx.c</name>
       </file>
     </group>
-    <group>
-      <name>STM32H7RSxx_HAL_Driver</name>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_cortex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_rcc.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_rcc_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_flash.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_flash_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_gpio.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_dma.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_dma_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_pwr.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_pwr_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_exti.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_rcc.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_exti.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_xspi.c</name>
-      </file>
-    </group>
   </group>
   <group>
-    <name>Middlewares</name>
-    <group>
-      <name>STM32_ExtMem_Manager</name>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/stm32_extmem.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/boot/stm32_boot_xip.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/sal/stm32_sal_xspi.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/sal/stm32_sal_sd.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_data.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_driver.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/psram/stm32_psram_driver.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/sdcard/stm32_sdcard_driver.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_ExtMem_Manager/user/stm32_user_driver.c</name>
-      </file>
-    </group>
+    <name>Doc</name>
+    <file>
+      <name>$PROJ_DIR$/../../README.md</name>
+    </file>
   </group>
 </project>
 

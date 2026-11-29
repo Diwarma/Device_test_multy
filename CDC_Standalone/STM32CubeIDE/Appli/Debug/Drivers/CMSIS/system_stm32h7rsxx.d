@@ -1,5 +1,5 @@
 Drivers/CMSIS/system_stm32h7rsxx.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/system_stm32h7rsxx.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/system_stm32h7rsxx.c \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include/stm32h7rsxx.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include/stm32h7s3xx.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/core_cm7.h \

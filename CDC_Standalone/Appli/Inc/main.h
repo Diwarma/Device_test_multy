@@ -63,16 +63,18 @@ extern "C" {
 
 /* Exported functions prototypes ---------------------------------------------*/
 void Error_Handler(void);
-void MX_USART3_UART_Init(void);
-void MX_TIM3_Init(void);
-void MX_I2C2_Init(void);
-void MX_ADC1_Init(void);
 
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define LED1_Pin GPIO_PIN_7
+#define LED1_GPIO_Port GPIOB
+#define LED3_Pin GPIO_PIN_13
+#define LED3_GPIO_Port GPIOD
+#define LED2_Pin GPIO_PIN_10
+#define LED2_GPIO_Port GPIOD
 
 /* USER CODE BEGIN Private defines */
 

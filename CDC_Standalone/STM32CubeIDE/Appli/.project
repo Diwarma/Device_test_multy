@@ -39,6 +39,21 @@
 			<locationURI>PARENT-2-PROJECT_LOC/README.md</locationURI>
 		</link>
 		<link>
+			<name>Application/User/freertos.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c</location>
+		</link>
+		<link>
+			<name>Application/User/gpdma.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/gpdma.c</location>
+		</link>
+		<link>
+			<name>Application/User/gpio.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/gpio.c</location>
+		</link>
+		<link>
 			<name>Application/User/main.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Src/main.c</locationURI>
@@ -52,6 +67,21 @@
 			<name>Application/User/stm32h7rsxx_it.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Src/stm32h7rsxx_it.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/tim.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/tim.c</location>
+		</link>
+		<link>
+			<name>Application/User/ucpd.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/ucpd.c</location>
+		</link>
+		<link>
+			<name>Application/User/usart.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usart.c</location>
 		</link>
 		<link>
 			<name>Application/User/usb_device.c</name>
@@ -267,6 +297,56 @@
 			<name>Drivers/STM32H7RSxx_HAL_Driver/stm32h7rsxx_ll_utils.c</name>
 			<type>1</type>
 			<locationURI>PROJECT_SRC/Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_utils.c</locationURI>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/cmsis_os2.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c</location>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/croutine.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/croutine.c</location>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/event_groups.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c</location>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/heap_4.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c</location>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/list.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/list.c</location>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/port.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.c</location>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/queue.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/queue.c</location>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/stream_buffer.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c</location>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/tasks.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/tasks.c</location>
+		</link>
+		<link>
+			<name>Middlewares/FreeRTOS/timers.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/timers.c</location>
 		</link>
 		<link>
 			<name>Middlewares/STM32_USBPD_Library/usbpd_cad_hw_if.c</name>

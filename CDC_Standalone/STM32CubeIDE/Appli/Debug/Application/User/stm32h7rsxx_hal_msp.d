@@ -1,5 +1,5 @@
 Application/User/stm32h7rsxx_hal_msp.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/stm32h7rsxx_hal_msp.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/stm32h7rsxx_hal_msp.c \
  ../../../Appli/Inc/main.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_hal.h \
  ../../../Appli/Inc/stm32h7rsxx_hal_conf.h \

@@ -29,6 +29,16 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include "stm32h7rsxx_hal.h"
 
+#include "stm32h7rsxx_ll_ucpd.h"
+#include "stm32h7rsxx_ll_bus.h"
+#include "stm32h7rsxx_ll_cortex.h"
+#include "stm32h7rsxx_ll_rcc.h"
+#include "stm32h7rsxx_ll_system.h"
+#include "stm32h7rsxx_ll_utils.h"
+#include "stm32h7rsxx_ll_pwr.h"
+#include "stm32h7rsxx_ll_gpio.h"
+#include "stm32h7rsxx_ll_dma.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -57,6 +67,12 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define LED1_Pin GPIO_PIN_7
+#define LED1_GPIO_Port GPIOB
+#define LED3_Pin GPIO_PIN_13
+#define LED3_GPIO_Port GPIOD
+#define LED2_Pin GPIO_PIN_10
+#define LED2_GPIO_Port GPIOD
 
 /* USER CODE BEGIN Private defines */
 

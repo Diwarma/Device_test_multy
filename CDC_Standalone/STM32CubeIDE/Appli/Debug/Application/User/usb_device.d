@@ -1,5 +1,5 @@
 Application/User/usb_device.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/usb_device.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usb_device.c \
  ../../../Appli/Inc/usb_device.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include/stm32h7rsxx.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include/stm32h7s3xx.h \

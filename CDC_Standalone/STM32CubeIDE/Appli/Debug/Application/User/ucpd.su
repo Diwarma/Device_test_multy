@@ -1,0 +1,7 @@
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/core_cm7.h:1899:26:__NVIC_GetPriorityGrouping	4	static
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/core_cm7.h:1911:22:__NVIC_EnableIRQ	16	static,ignoring_inline_asm
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/core_cm7.h:2041:22:__NVIC_SetPriority	16	static
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/core_cm7.h:2088:26:NVIC_EncodePriority	40	static
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_ll_bus.h:854:22:LL_AHB4_GRP1_EnableClock	24	static
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_ll_bus.h:1800:22:LL_APB1_GRP2_EnableClock	24	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/ucpd.c:28:6:MX_UCPD1_Init	184	static

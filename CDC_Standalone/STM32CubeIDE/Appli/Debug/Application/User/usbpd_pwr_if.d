@@ -1,5 +1,5 @@
 Application/User/usbpd_pwr_if.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_pwr_if.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_pwr_if.c \
  ../../../Appli/Inc/usbpd_pwr_if.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_def.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/cmsis_compiler.h \

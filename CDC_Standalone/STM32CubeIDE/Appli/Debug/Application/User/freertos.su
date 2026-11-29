@@ -1,0 +1,4 @@
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:88:6:vApplicationStackOverflowHook	16	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:97:6:vApplicationMallocFailedHook	4	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:117:6:MX_FREERTOS_Init	8	static
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:169:6:StartDefaultTask	16	static

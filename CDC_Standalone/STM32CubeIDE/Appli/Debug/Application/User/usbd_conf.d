@@ -1,5 +1,5 @@
 Application/User/usbd_conf.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_conf.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_conf.c \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include/stm32h7rsxx.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include/stm32h7s3xx.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/core_cm7.h \

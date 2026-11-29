@@ -222,6 +222,8 @@
           <state>USBPDCORE_LIB_NO_PD</state>
           <state>USE_USB_HS</state>
           <state>TCPP0203_SUPPORT</state>
+          <state>_RTOS</state>
+          <state>osCMSIS=0x20001U</state>
         </option>
         <option>
           <name>CCPreprocFile</name>
@@ -345,14 +347,18 @@
           <state>$PROJ_DIR$/../../Appli/Inc</state>
           <state>$PROJ_DIR$/../../../../../../../Drivers/BSP/STM32H7RSxx_Nucleo</state>
           <state>$PROJ_DIR$/./../../../../../Drivers/BSP/Components/tcpp0203</state>
-          <state>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Inc</state>
-          <state>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Inc/Legacy</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USBPD_Library/Core/inc</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/inc</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USB_Device_Library/Core/Inc</state>
-          <state>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc</state>
-          <state>$PROJ_DIR$/../../../../../../../Drivers/CMSIS/Device/ST/STM32H7RSxx/Include</state>
-          <state>$PROJ_DIR$/../../../../../../../Drivers/CMSIS/Include</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/Legacy</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/portable/IAR/ARM_CM4F</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/RTOS2/Include</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/inc</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USB_Device_Library/Core/Inc</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include</state>
+          <state>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include</state>
         </option>
         <option>
           <name>CCStdIncCheck</name>
@@ -616,7 +622,21 @@
         </option>
         <option>
           <name>AUserIncludes</name>
-          <state></state>
+          <state>$PROJ_DIR$/../../Appli/Inc</state>
+          <state>$PROJ_DIR$/../../../../../../../Drivers/BSP/STM32H7RSxx_Nucleo</state>
+          <state>$PROJ_DIR$/.././../../../../../Drivers/BSP/Components/tcpp0203</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/Legacy</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/include</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/portable/IAR/ARM_CM4F</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/RTOS2/Include</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/inc</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USB_Device_Library/Core/Inc</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Device/ST/STM32H7RSxx/Include</state>
+          <state>$PROJ_DIR$/..//home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include</state>
         </option>
         <option>
           <name>AExtraOptionsCheckV2</name>
@@ -1090,52 +1110,64 @@
       <group>
         <name>Appli</name>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\main.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/main.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usbpd.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/gpio.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usbpd_dpm_user.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/freertos.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usbpd_dpm_core.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/gpdma.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usbpd_pwr_user.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/tim.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usbpd_pwr_if.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/ucpd.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usbpd_usb_if.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/usart.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usb_device.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/usbpd.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usbd_conf.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/usbpd_dpm_user.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usbd_desc.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/usbpd_dpm_core.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\usbd_cdc_if.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/usbpd_pwr_user.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\stm32h7rsxx_it.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/usbpd_pwr_if.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\Appli\Src\stm32h7rsxx_hal_msp.c</name>
+          <name>$PROJ_DIR$/../../Appli/Src/usbpd_usb_if.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Appli/Src/usb_device.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Appli/Src/usbd_conf.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Appli/Src/usbd_desc.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Appli/Src/usbd_cdc_if.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Appli/Src/stm32h7rsxx_it.c</name>
+        </file>
+        <file>
+          <name>$PROJ_DIR$/../../Appli/Src/stm32h7rsxx_hal_msp.c</name>
         </file>
       </group>
     </group>
-  </group>
-  <group>
-    <name>Doc</name>
-    <file>
-      <name>$PROJ_DIR$\..\..\README.md</name>
-    </file>
   </group>
   <group>
     <name>Drivers</name>
@@ -1169,147 +1201,12 @@
         <name>$PROJ_DIR$\..\..\Appli\Src\system_stm32h7rsxx.c</name>
       </file>
     </group>
-    <group>
-      <name>STM32H7RSxx_HAL_Driver</name>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_cortex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_rcc.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_rcc_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_flash.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_flash_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_gpio.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_dma.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_dma_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_pwr.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_pwr_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_exti.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_rcc.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_exti.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_i2c.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_i2c_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_smbus.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_smbus_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_pcd.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_pcd_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_usb.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_utils.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_adc.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_adc_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_tim.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_tim_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_ucpd.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_gpio.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_dma.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_uart.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_uart_ex.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_ll_tim.c</name>
-      </file>
-    </group>
   </group>
   <group>
-    <name>Middlewares</name>
-    <group>
-      <name>STM32_USBPD_Library</name>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USBPD_Library/Core/lib/USBPDCORE_NOPD_CM7_wc32.a</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USBPD_Library/Core/src/usbpd_trace.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/src/usbpd_cad_hw_if.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/src/usbpd_hw.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/src/usbpd_hw_if_it.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/src/usbpd_phy_hw_if.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/src/usbpd_pwr_hw_if.c</name>
-      </file>
-    </group>
-    <group>
-      <name>STM32_USB_Device_Library</name>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$/../../../../../../../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c</name>
-      </file>
-    </group>
+    <name>Doc</name>
+    <file>
+      <name>$PROJ_DIR$/../../README.md</name>
+    </file>
   </group>
 </project>
 

@@ -28,6 +28,7 @@ Drivers/BSP/Components \
 Drivers/BSP/STM32H7RSxx_Nucleo \
 Drivers/CMSIS \
 Drivers/STM32H7RSxx_HAL_Driver \
+Middlewares/FreeRTOS \
 Middlewares/STM32_USBPD_Library \
 Middlewares/STM32_USB_Device_Library \
 

@@ -1,5 +1,5 @@
 Application/User/usbd_desc.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/usbd_desc.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h \
  ../../../Appli/Inc/usbd_conf.h ../../../Appli/Inc/main.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_hal.h \

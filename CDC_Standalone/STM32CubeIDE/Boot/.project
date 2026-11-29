@@ -42,6 +42,16 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Boot/Src/extmem_manager.c</locationURI>
 		</link>
 		<link>
+			<name>Application/User/gpdma.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Boot/Src/gpdma.c</location>
+		</link>
+		<link>
+			<name>Application/User/gpio.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Boot/Src/gpio.c</location>
+		</link>
+		<link>
 			<name>Application/User/main.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Boot/Src/main.c</locationURI>
@@ -52,9 +62,19 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Boot/Src/stm32h7rsxx_hal_msp.c</locationURI>
 		</link>
 		<link>
+			<name>Application/User/stm32h7rsxx_hal_timebase_tim.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Boot/Src/stm32h7rsxx_hal_timebase_tim.c</location>
+		</link>
+		<link>
 			<name>Application/User/stm32h7rsxx_it.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Boot/Src/stm32h7rsxx_it.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/xspi.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Boot/Src/xspi.c</location>
 		</link>
 		<link>
 			<name>Drivers/CMSIS/system_stm32h7rsxx.c</name>
@@ -120,6 +140,16 @@
 			<name>Drivers/STM32H7RSxx_HAL_Driver/stm32h7rsxx_hal_rcc_ex.c</name>
 			<type>1</type>
 			<locationURI>PROJECT_SRC/Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_rcc_ex.c</locationURI>
+		</link>
+		<link>
+			<name>Drivers/STM32H7RSxx_HAL_Driver/stm32h7rsxx_hal_tim.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_tim.c</location>
+		</link>
+		<link>
+			<name>Drivers/STM32H7RSxx_HAL_Driver/stm32h7rsxx_hal_tim_ex.c</name>
+			<type>1</type>
+			<location>/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Src/stm32h7rsxx_hal_tim_ex.c</location>
 		</link>
 		<link>
 			<name>Drivers/STM32H7RSxx_HAL_Driver/stm32h7rsxx_hal_xspi.c</name>

@@ -1,5 +1,5 @@
 Application/User/usbpd.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd.c \
  ../../../Appli/Inc/usbpd.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_core.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_def.h \
@@ -7,6 +7,8 @@ Application/User/usbpd.o: \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/cmsis_gcc.h \
  ../../../Appli/Inc/usbpd_dpm_core.h ../../../Appli/Inc/usbpd_dpm_conf.h \
  ../../../Appli/Inc/usbpd_dpm_user.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/RTOS2/Include/cmsis_os2.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/inc/usbpd_hw_if.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_def.h \
  ../../../Appli/Inc/usbpd_devices_conf.h \
@@ -63,6 +65,8 @@ Application/User/usbpd.o: \
 ../../../Appli/Inc/usbpd_dpm_core.h:
 ../../../Appli/Inc/usbpd_dpm_conf.h:
 ../../../Appli/Inc/usbpd_dpm_user.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/RTOS2/Include/cmsis_os2.h:
 /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Devices/STM32H7RSXX/inc/usbpd_hw_if.h:
 /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_def.h:
 ../../../Appli/Inc/usbpd_devices_conf.h:

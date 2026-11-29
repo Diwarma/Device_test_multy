@@ -1,5 +1,5 @@
 Application/User/usbpd_dpm_user.o: \
- /home/diana/Загрузки/CDC_Standalone/Appli/Src/usbpd_dpm_user.c \
+ /home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_dpm_user.c \
  ../../../Appli/Inc/main.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/STM32H7RSxx_HAL_Driver/Inc/stm32h7rsxx_hal.h \
  ../../../Appli/Inc/stm32h7rsxx_hal_conf.h \
@@ -55,8 +55,11 @@ Application/User/usbpd_dpm_user.o: \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_core.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_def.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/cmsis_compiler.h \
- ../../../Appli/Inc/usbpd_dpm_user.h ../../../Appli/Inc/usbpd_dpm_core.h \
- ../../../Appli/Inc/usbpd_usb_if.h ../../../Appli/Inc/usbd_cdc_if.h \
+ ../../../Appli/Inc/usbpd_dpm_user.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h \
+ /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/RTOS2/Include/cmsis_os2.h \
+ ../../../Appli/Inc/usbpd_dpm_core.h ../../../Appli/Inc/usbpd_usb_if.h \
+ ../../../Appli/Inc/usbd_cdc_if.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc/usbd_cdc.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ioreq.h \
  /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h \
@@ -120,6 +123,8 @@ Application/User/usbpd_dpm_user.o: \
 /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/ST/STM32_USBPD_Library/Core/inc/usbpd_def.h:
 /home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/Include/cmsis_compiler.h:
 ../../../Appli/Inc/usbpd_dpm_user.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h:
+/home/diana/STM32Cube/Repository/STM32Cube_FW_H7RS_V1.3.0/Drivers/CMSIS/RTOS2/Include/cmsis_os2.h:
 ../../../Appli/Inc/usbpd_dpm_core.h:
 ../../../Appli/Inc/usbpd_usb_if.h:
 ../../../Appli/Inc/usbd_cdc_if.h:
