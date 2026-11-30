@@ -1,0 +1,5 @@
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/command_protocol.c:13:17:ReadLE16	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/command_protocol.c:23:13:WriteLE16	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/command_protocol.c:31:6:Protocol_Init	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/command_protocol.c:39:10:Protocol_GetRequestSize	6
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/command_protocol.c:69:10:Protocol_Process	8

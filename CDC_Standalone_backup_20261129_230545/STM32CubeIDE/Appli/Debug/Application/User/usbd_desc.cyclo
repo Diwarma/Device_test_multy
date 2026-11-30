@@ -1,0 +1,9 @@
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c:250:11:USBD_CDC_DeviceDescriptor	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c:263:11:USBD_CDC_LangIDStrDescriptor	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c:276:11:USBD_CDC_ProductStrDescriptor	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c:288:11:USBD_CDC_ManufacturerStrDescriptor	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c:301:11:USBD_CDC_SerialStrDescriptor	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c:322:11:USBD_CDC_ConfigStrDescriptor	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c:334:11:USBD_CDC_InterfaceStrDescriptor	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c:360:13:Get_SerialNum	2
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbd_desc.c:386:13:IntToUnicode	3

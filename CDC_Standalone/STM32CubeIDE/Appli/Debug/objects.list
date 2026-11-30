@@ -1,4 +1,5 @@
 "./Application/Startup/startup_stm32h7s3l8hx.o"
+"./Application/User/command_protocol.o"
 "./Application/User/freertos.o"
 "./Application/User/gpdma.o"
 "./Application/User/gpio.o"

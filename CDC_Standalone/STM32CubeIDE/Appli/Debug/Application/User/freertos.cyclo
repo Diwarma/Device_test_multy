@@ -1,5 +1,6 @@
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:112:6:vApplicationStackOverflowHook	1
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:124:6:vApplicationMallocFailedHook	1
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:137:6:MX_FREERTOS_Init	3
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:196:6:StartUSBTask	1
-/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:221:6:StartFPGATask	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:121:6:vApplicationStackOverflowHook	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:133:6:vApplicationMallocFailedHook	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:146:6:MX_FREERTOS_Init	6
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:209:6:StartUSBTask	14
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:360:6:StartFPGATask	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c:378:16:USB_SendResponse	4

@@ -1,0 +1,10 @@
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:123:9:USBPD_USBIF_Init	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:134:6:USBPD_USBIF_DeviceStart	2
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:145:6:USBPD_USBIF_DeviceStop	2
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:156:6:USBPD_USBIF_HostStart	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:163:6:USBPD_USBIF_HostStop	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:170:6:USBPD_USBIF_DeviceBillboard	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:177:6:USBPD_USBIF_Swap2Host	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:184:6:USBPD_USBIF_Swap2Device	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:191:6:USBPD_USBIF_DeviceSetBOSInfo	1
+/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/usbpd_usb_if.c:198:6:USBPD_USBIF_DeviceSetVDMInfo	1
