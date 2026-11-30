@@ -108,7 +108,7 @@ int main(void)
 
     osKernelInitialize();
 
-    //MX_USBPD_Init();
+    MX_USBPD_Init();
     MX_FREERTOS_Init();
 
     osKernelStart();

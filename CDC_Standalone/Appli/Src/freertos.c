@@ -199,6 +199,8 @@ void StartUSBTask(void *argument)
   /* Infinite loop */
     (void)argument;
 
+    MX_USB_DEVICE_Init();
+
     for (;;)
     {
         usbTaskCounter++;
