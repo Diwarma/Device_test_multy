@@ -51,7 +51,7 @@
 volatile uint32_t rtosErrorCode = 0;
 const char * volatile rtosErrorTask = NULL;
 
-static uint8_t usbEchoBuffer[4096];
+static uint8_t usbEchoBuffer[16384];
 
 volatile uint32_t usbEchoRxBytes = 0;
 volatile uint32_t usbEchoTxBytes = 0;
@@ -174,7 +174,10 @@ void MX_FREERTOS_Init(void) {
 
   /* USER CODE BEGIN RTOS_THREADS */
   if (USBTaskHandle == NULL ||
-      FPGATaskHandle == NULL)
+      FPGATaskHandle == NULL ||
+      fpgaMutexHandle == NULL ||
+      usbRxSemaphoreHandle == NULL ||
+      usbTxSemaphoreHandle == NULL)
   {
       Error_Handler();
   }
@@ -195,20 +198,77 @@ void MX_FREERTOS_Init(void) {
 /* USER CODE END Header_StartUSBTask */
 void StartUSBTask(void *argument)
 {
-  /* USER CODE BEGIN StartUSBTask */
-  /* Infinite loop */
-    (void)argument;
+	 /* USER CODE BEGIN StartUSBTask */
 
-    MX_USB_DEVICE_Init();
+	    (void)argument;
 
-    for (;;)
-    {
-        usbTaskCounter++;
-        HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_10);
-        osDelay(500);
-    }
+	    /* Создание приемного буфера */
+	    if (USB_CDC_BufferInit() != USBD_OK)
+	    {
+	        Error_Handler();
+	    }
 
-  /* USER CODE END StartUSBTask */
+	    /* Инициализация USB */
+	    MX_USB_DEVICE_Init();
+
+	    for (;;)
+	    {
+	        usbTaskCounter++;
+
+	        /* Ожидание подключения компьютера */
+	        if (hUsbDeviceHS.dev_state != USBD_STATE_CONFIGURED)
+	        {
+	            osDelay(10);
+	            continue;
+	        }
+
+	        /* Получение данных из приемного буфера */
+	        uint32_t received = USB_CDC_Read(
+	            usbEchoBuffer,
+	            sizeof(usbEchoBuffer),
+	            100
+	        );
+
+	        if (received == 0)
+	        {
+	            continue;
+	        }
+
+	        usbEchoRxBytes += received;
+
+	        /* Очистка семафора предыдущей передачи */
+	        while (osSemaphoreAcquire(
+	                   usbTxSemaphoreHandle, 0) == osOK)
+	        {
+	        }
+
+	        /* Отправка полученных данных обратно */
+	        uint8_t status = CDC_Transmit_HS(
+	            usbEchoBuffer,
+	            (uint16_t)received
+	        );
+
+	        if (status != USBD_OK)
+	        {
+	            usbEchoErrors++;
+	            Error_Handler();
+	        }
+
+	        /* Ожидание завершения передачи */
+	        if (osSemaphoreAcquire(
+	                usbTxSemaphoreHandle, 1000) != osOK)
+	        {
+	            usbEchoErrors++;
+	            Error_Handler();
+	        }
+
+	        usbEchoTxBytes += received;
+
+	        /* Индикация успешного обмена */
+	        HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_10);
+	    }
+
+	    /* USER CODE END StartUSBTask */
 }
 
 /* USER CODE BEGIN Header_StartFPGATask */

@@ -24,7 +24,7 @@
 /* Private macro -------------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-#define USB_RX_STREAM_SIZE 4096U
+#define USB_RX_STREAM_SIZE 32768U
 
 static StreamBufferHandle_t usbRxStream = NULL;
 

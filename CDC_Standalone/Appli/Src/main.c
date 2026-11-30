@@ -136,7 +136,7 @@ void Error_Handler(void)
       {
           HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
 
-          HAL_Delay(50);
+          LED_Delay(2000000);
       }
 
     while (1)
