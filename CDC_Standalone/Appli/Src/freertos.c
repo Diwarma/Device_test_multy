@@ -28,7 +28,8 @@
 /* USER CODE BEGIN Includes */
 #include "usb_device.h"
 #include "usbd_cdc_if.h"
-
+#include "command_protocol.h"
+#include <string.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -51,11 +52,17 @@
 volatile uint32_t rtosErrorCode = 0;
 const char * volatile rtosErrorTask = NULL;
 
-static uint8_t usbEchoBuffer[16384];
+static uint8_t commandBuffer[CMD_MAX_SIZE];
+static uint8_t responseBuffer[CMD_MAX_SIZE];
 
-volatile uint32_t usbEchoRxBytes = 0;
-volatile uint32_t usbEchoTxBytes = 0;
-volatile uint32_t usbEchoErrors = 0;
+volatile uint32_t usbRxBytes = 0;
+volatile uint32_t usbTxBytes = 0;
+
+volatile uint32_t usbCommandCount = 0;
+volatile uint32_t usbReadCount = 0;
+volatile uint32_t usbWriteCount = 0;
+volatile uint32_t usbProtocolErrors = 0;
+volatile uint32_t usbTxErrors = 0;
 
 extern USBD_HandleTypeDef hUsbDeviceHS;
 
@@ -95,8 +102,10 @@ const osSemaphoreAttr_t usbTxSemaphore_attributes = {
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
-void StartUSBTask(void *argument);
-void StartFPGATask(void *argument);
+static uint8_t USB_SendResponse(
+    uint8_t *data,
+    uint16_t size
+);
 /* USER CODE END FunctionPrototypes */
 
 void StartUSBTask(void *argument);
@@ -196,80 +205,150 @@ void MX_FREERTOS_Init(void) {
   * @retval None
   */
 /* USER CODE END Header_StartUSBTask */
+
 void StartUSBTask(void *argument)
 {
-	 /* USER CODE BEGIN StartUSBTask */
+    /* USER CODE BEGIN StartUSBTask */
 
-	    (void)argument;
+    (void)argument;
 
-	    /* Создание приемного буфера */
-	    if (USB_CDC_BufferInit() != USBD_OK)
-	    {
-	        Error_Handler();
-	    }
+    uint16_t commandLength = 0;
+    uint16_t expectedLength = 0;
 
-	    /* Инициализация USB */
-	    MX_USB_DEVICE_Init();
+    uint8_t rxByte;
 
-	    for (;;)
-	    {
-	        usbTaskCounter++;
+    Protocol_Init();
 
-	        /* Ожидание подключения компьютера */
-	        if (hUsbDeviceHS.dev_state != USBD_STATE_CONFIGURED)
-	        {
-	            osDelay(10);
-	            continue;
-	        }
+    if (USB_CDC_BufferInit() != USBD_OK)
+    {
+        Error_Handler();
+    }
 
-	        /* Получение данных из приемного буфера */
-	        uint32_t received = USB_CDC_Read(
-	            usbEchoBuffer,
-	            sizeof(usbEchoBuffer),
-	            100
-	        );
+    MX_USB_DEVICE_Init();
 
-	        if (received == 0)
-	        {
-	            continue;
-	        }
+    for (;;)
+    {
+        usbTaskCounter++;
 
-	        usbEchoRxBytes += received;
+        /* Ожидание подключения USB */
 
-	        /* Очистка семафора предыдущей передачи */
-	        while (osSemaphoreAcquire(
-	                   usbTxSemaphoreHandle, 0) == osOK)
-	        {
-	        }
+        if (hUsbDeviceHS.dev_state !=
+            USBD_STATE_CONFIGURED)
+        {
+            commandLength = 0;
+            expectedLength = 0;
 
-	        /* Отправка полученных данных обратно */
-	        uint8_t status = CDC_Transmit_HS(
-	            usbEchoBuffer,
-	            (uint16_t)received
-	        );
+            osDelay(10);
+            continue;
+        }
 
-	        if (status != USBD_OK)
-	        {
-	            usbEchoErrors++;
-	            Error_Handler();
-	        }
+        /* Получение очередного байта */
 
-	        /* Ожидание завершения передачи */
-	        if (osSemaphoreAcquire(
-	                usbTxSemaphoreHandle, 1000) != osOK)
-	        {
-	            usbEchoErrors++;
-	            Error_Handler();
-	        }
+        uint32_t received = USB_CDC_Read(
+            &rxByte,
+            1,
+            100
+        );
 
-	        usbEchoTxBytes += received;
+        if (received == 0U)
+        {
+            if (commandLength != 0U)
+            {
+                usbProtocolErrors++;
 
-	        /* Индикация успешного обмена */
-	        HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_10);
-	    }
+                commandLength = 0;
+                expectedLength = 0;
+            }
 
-	    /* USER CODE END StartUSBTask */
+            continue;
+        }
+
+        usbRxBytes++;
+
+        /* Поиск начала команды */
+
+        if (commandLength == 0U &&
+            rxByte != CMD_HEADER)
+        {
+            usbProtocolErrors++;
+            continue;
+        }
+
+        /* Накопление команды */
+
+        commandBuffer[commandLength++] = rxByte;
+
+        /* Получен полный заголовок */
+
+        if (commandLength == CMD_HEADER_SIZE)
+        {
+            expectedLength =
+                Protocol_GetRequestSize(commandBuffer);
+
+            if (expectedLength == 0U)
+            {
+                usbProtocolErrors++;
+
+                commandLength = 0;
+                continue;
+            }
+        }
+
+        /* Ожидание полной команды */
+
+        if (expectedLength == 0U ||
+            commandLength < expectedLength)
+        {
+            continue;
+        }
+
+        /* Обработка команды */
+
+        uint16_t responseLength = Protocol_Process(
+            commandBuffer,
+            commandLength,
+            responseBuffer
+        );
+
+        if (responseLength > 0U)
+        {
+            usbCommandCount++;
+
+            if (commandBuffer[1] & CMD_WRITE_MASK)
+            {
+                usbWriteCount++;
+            }
+            else
+            {
+                usbReadCount++;
+            }
+
+            /* Отправка ответа */
+
+            if (USB_SendResponse(
+                    responseBuffer,
+                    responseLength))
+            {
+                HAL_GPIO_TogglePin(
+                    GPIOD,
+                    GPIO_PIN_10
+                );
+            }
+        }
+        else
+        {
+            usbProtocolErrors++;
+        }
+
+        /* Подготовка к следующей команде */
+
+        commandLength = 0;
+        expectedLength = 0;
+    }
+
+    /* USER CODE END StartUSBTask */
 }
+
 
 /* USER CODE BEGIN Header_StartFPGATask */
 /**
@@ -295,6 +374,43 @@ void StartFPGATask(void *argument)
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
+
+static uint8_t USB_SendResponse(
+    uint8_t *data,
+    uint16_t size)
+{
+    /* Очистка семафора */
+
+    while (osSemaphoreAcquire(
+               usbTxSemaphoreHandle, 0) == osOK)
+    {
+    }
+
+    /* Запуск передачи */
+
+    if (CDC_Transmit_HS(data, size) != USBD_OK)
+    {
+        usbTxErrors++;
+        return 0;
+    }
+
+    /* Ожидание завершения передачи */
+
+    if (osSemaphoreAcquire(
+            usbTxSemaphoreHandle, 1000) != osOK)
+    {
+        usbTxErrors++;
+
+        /* Не допускаем перезаписи активного буфера */
+        Error_Handler();
+
+        return 0;
+    }
+
+    usbTxBytes += size;
+
+    return 1;
+}
 
 /* USER CODE END Application */
 

@@ -39,6 +39,11 @@
 			<locationURI>PARENT-2-PROJECT_LOC/README.md</locationURI>
 		</link>
 		<link>
+			<name>Application/User/command_protocol.c</name>
+			<type>1</type>
+			<location>/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/command_protocol.c</location>
+		</link>
+		<link>
 			<name>Application/User/freertos.c</name>
 			<type>1</type>
 			<location>/home/diana/Work/HS_dev/CDC_Standalone/Appli/Src/freertos.c</location>
